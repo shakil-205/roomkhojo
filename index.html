@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Find rooms, PG accommodation, flats and houses for rent across Assam with RoomKhojo.">
-  <title>RoomKhojo - Find Your Room. Find Your Home.</title>
+  <meta name="description" content="Find rooms, PG accommodation, flats and houses for rent across Assam with AponNest.">
+  <title>AponNest - Find Your Room. Find Your Home.</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -12,7 +12,7 @@
 
 <header id="home" class="site-header">
   <div class="brand">
-    <h1>🏠 RoomKhojo</h1>
+    <h1>🏠 AponNest</h1>
     <p>Find Your Room. Find Your Home.</p>
   </div>
 
@@ -22,6 +22,7 @@
     <a href="#properties">Explore</a>
     <a href="#list-property">List Property</a>
     <a href="#contact">Contact</a>
+      <a href="login.html">Sign In</a>
   </nav>
 </header>
 
@@ -61,79 +62,109 @@
 
   <section id="find-rooms" class="search-box">
     <h2>🔍 Find Your Perfect Room</h2>
-    <p class="section-intro">
-      Choose your preferences to explore accommodation.
-    </p>
-
-    <label for="searchLocation">Location</label>
-    <input
-      type="text"
-      id="searchLocation"
-      placeholder="Enter location (e.g. Bhangagarh, Guwahati)"
-      autocomplete="address-level2"
-    >
-
-    <label for="accommodationType">Accommodation Type</label>
-    <select id="accommodationType">
-      <option value="">All Accommodation Types</option>
-
+    <form id="roomSearch">
+      <div class="room-fields">
+        <div class="room-place">
+          <label for="searchLocation">Locality or district</label>
+          <div class="place-picker">
+            <input type="search" id="searchLocation" placeholder="e.g. Bhangagarh, Guwahati" autocomplete="address-level2">
+            <button type="button" id="useGps" aria-pressed="false">Near me</button>
+          </div>
+          <p id="gpsStatus" role="status">Search within 10 km using GPS, or type a location.</p>
+        </div>
+        <div>
+          <label for="propertyType">Property type</label>
+          <select id="propertyType">
+            <option value="">All property types</option>
+            <option value="Room">Rooms</option>
+            <option value="PG">Paying guest (PG)</option>
+            <option value="Flat">Flat / Apartment</option>
+            <option value="Independent House">Independent House</option>
+          </select>
+        </div>
+        <div>
+          <label for="accommodationType">Room type</label>
+          <select id="accommodationType">
+            <option value="">All room types</option>
       <optgroup label="Rooms">
         <option value="Single Room">Single Room</option>
         <option value="Double Room">Double Room</option>
       </optgroup>
 
       <optgroup label="Room Types">
-        <option value="1 RK">1 RK</option>
-        <option value="2 RK">2 RK</option>
+        <option value="1RK">1 RK</option>
+        <option value="2RK">2 RK</option>
         <option value="1 BHK">1 BHK</option>
         <option value="2 BHK">2 BHK</option>
         <option value="3 BHK">3 BHK</option>
       </optgroup>
 
       <optgroup label="PG Accommodation">
+        <option value="PG Single">PG Single</option>
+        <option value="PG Sharing">PG Sharing</option>
         <option value="PG - Single Occupancy">PG - Single Occupancy</option>
         <option value="PG - Double Sharing">PG - Double Sharing</option>
         <option value="PG - Triple Sharing">PG - Triple Sharing</option>
       </optgroup>
 
-      <optgroup label="Other">
-        <option value="Independent House">Independent House</option>
-      </optgroup>
+
     </select>
 
-    <label for="budget">Monthly Budget</label>
-    <select id="budget">
-      <option value="">Any Budget</option>
-      <option value="below3000">Below ₹3,000</option>
-      <option value="3000-5000">₹3,000 – ₹5,000</option>
-      <option value="5000-8000">₹5,000 – ₹8,000</option>
-      <option value="8000-12000">₹8,000 – ₹12,000</option>
-      <option value="12000-15000">₹12,000 – ₹15,000</option>
-      <option value="above15000">Above ₹15,000</option>
-    </select>
-
+        </div>
+        <div>
+          <label for="minRent">Min rent (₹/month)</label>
+          <input id="minRent" type="number" min="0" step="any" inputmode="decimal" placeholder="0">
+        </div>
+        <div>
+          <label for="maxRent">Max rent (₹/month)</label>
+          <input id="maxRent" type="number" min="0" step="any" inputmode="decimal" placeholder="No limit">
+        </div>
+        <div>
     <label for="gender">Gender Preference</label>
     <select id="gender">
       <option value="">Any Preference</option>
-      <option value="male">Male</option>
-      <option value="female">Female</option>
-      <option value="any">Any Gender</option>
-      <option value="family">Family</option>
+      <option value="men">Men</option>
+      <option value="women">Women</option>
+      <option value="any">Any gender welcome</option>
     </select>
 
+        </div>
+        <div>
     <label for="furnishing">Furnishing Type</label>
     <select id="furnishing">
       <option value="">Any Furnishing</option>
-      <option value="fully-furnished">Fully Furnished</option>
-      <option value="semi-furnished">Semi Furnished</option>
-      <option value="unfurnished">Unfurnished</option>
+      <option value="Furnished">Fully Furnished</option>
+      <option value="Semi-furnished">Semi Furnished</option>
+      <option value="Unfurnished">Unfurnished</option>
     </select>
 
-    <button type="button" onclick="searchRooms()">
-      🔍 Search Rooms
-    </button>
-
-    <div id="searchResults" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="room-actions">
+        <button type="submit" id="submitSearch">Search rooms</button>
+        <button type="reset" class="secondary-button">Clear filters</button>
+      </div>
+    </form>
+    <p id="catalogNotice" class="search-notice"></p>
+    <button id="tryExample" type="button" hidden>Try the example listing</button>
+    <div id="searchResults" tabindex="-1">
+      <p id="resultCount" role="status">Loading listings…</p>
+      <button type="button" id="retryRooms" hidden>Try again</button>
+      <div id="roomCards"></div>
+      <div id="roomPages" role="group" aria-label="Room search pages" hidden>
+        <button id="previousRooms" type="button">Previous</button>
+        <span id="pageNumber"></span>
+        <button id="nextRooms" type="button">Next</button>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to search listings.</noscript>
+    <dialog class="details-dialog" id="roomDetails" aria-labelledby="roomTitle">
+      <div class="details-container">
+        <form method="dialog"><button class="secondary-button">Close details</button></form>
+        <h2 id="roomTitle"></h2>
+        <div id="roomFacts"></div>
+      </div>
+    </dialog>
   </section>
 
   <!-- PREMIUM PROPERTY LISTINGS -->
@@ -143,7 +174,7 @@
     <h2>🏘️ Explore Properties</h2>
 
     <p class="section-intro">
-        Discover your next home with RoomKhojo.
+        Discover your next home with AponNest.
         Explore rooms, PGs, flats and houses across Assam.
     </p>
 
@@ -153,7 +184,7 @@
 
         <article class="property-card featured-property">
 
-            <!-- ROOMKHOJO PREMIUM PHOTO GALLERY -->
+            <!-- AponNest PREMIUM PHOTO GALLERY -->
 
 <div class="property-gallery">
 
@@ -219,8 +250,8 @@
         👆 Swipe to explore photos
     </div>
 
-    <div class="gallery-dots">
-        <span></span>
+    <div class="gallery-dots" aria-hidden="true">
+        <span class="active"></span>
         <span></span>
         <span></span>
     </div>
@@ -316,9 +347,7 @@
                     for students and working professionals.
                 </p>
 
-                <span class="category-tag">
-                    Explore Rooms →
-                </span>
+                <a href="#find-rooms" class="category-tag" data-room-type="Room">Explore Rooms →</a>
 
             </div>
 
@@ -342,9 +371,7 @@
                     triple-sharing PG accommodation.
                 </p>
 
-                <span class="category-tag">
-                    Explore PGs →
-                </span>
+                <a href="#find-rooms" class="category-tag" data-room-type="PG">Explore PGs →</a>
 
             </div>
 
@@ -368,9 +395,7 @@
                     2 BHK and 3 BHK accommodation.
                 </p>
 
-                <span class="category-tag">
-                    Explore Flats →
-                </span>
+                <a href="#find-rooms" class="category-tag" data-room-type="Flat">Explore Flats →</a>
 
             </div>
 
@@ -394,9 +419,7 @@
                     for rent across Assam.
                 </p>
 
-                <span class="category-tag">
-                    Explore Houses →
-                </span>
+                <a href="#find-rooms" class="category-tag" data-room-type="Independent House">Explore Houses →</a>
 
             </div>
 
@@ -410,7 +433,7 @@
     <h2>🏠 Are You a Property Owner?</h2>
 
     <p>
-      List your room, PG, flat or house on RoomKhojo
+      List your room, PG, flat or house on AponNest
       and connect with potential tenants.
     </p>
 
@@ -423,7 +446,7 @@
     <h2>🏡 List Your Property</h2>
 
     <p class="section-intro">
-      Enter your property details below.
+      Preview only — use example details. This form does not publish a listing.
     </p>
 
     <form id="propertyForm">
@@ -473,13 +496,13 @@
         📍 Detect My Current Location
       </button>
 
-      <p id="locationStatus" class="help-text">
+      <p id="locationStatus" role="status" class="help-text">
         You can edit the address manually if GPS is inaccurate.
       </p>
 
       <label class="checkbox-label">
         <input type="checkbox" id="agentHelp">
-        I need help from a RoomKhojo agent to add my property location.
+        I need help from an AponNest agent to add my property location.
       </label>
 
       <label for="locationNote">Landmark / Additional Location Details</label>
@@ -513,7 +536,7 @@
         min="1"
         required
       >
-<!-- ROOMKHOJO ROOM AVAILABILITY -->
+<!-- AponNest ROOM AVAILABILITY -->
 
 <label for="roomAvailability">
     🏠 Room Availability
@@ -542,7 +565,7 @@
     </option>
 
 </select>
-      <!-- ROOMKHOJO PROPERTY FACILITIES -->
+      <!-- AponNest PROPERTY FACILITIES -->
 
 <fieldset class="amenities-section">
 
@@ -605,7 +628,7 @@
     </div>
 
 </fieldset>
-      <!-- ROOMKHOJO PROPERTY RULES -->
+      <!-- AponNest PROPERTY RULES -->
 
 <fieldset class="amenities-section rules-section">
 
@@ -704,7 +727,7 @@
 
       <input
         type="file"
-        id="propertyPhotos"
+        id="propertyPhotos" aria-label="Preview up to five property photos on this device"
         accept="image/*"
         multiple
       >
@@ -721,7 +744,7 @@
   </section>
 
   <section id="contact" class="contact-section">
-    <h2>📞 Contact RoomKhojo</h2>
+    <h2>📞 Contact AponNest</h2>
 
     <p>Have questions? We are here to help.</p>
 
@@ -740,22 +763,22 @@
 </main>
 
 <footer>
-  <h3>🏠 RoomKhojo</h3>
+  <h3>🏠 AponNest</h3>
   <p>Find Your Room. Find Your Home.</p>
   <p>Serving All Districts of Assam</p>
-  <p>© 2026 RoomKhojo. All Rights Reserved.</p>
+  <p>© 2026 AponNest. All Rights Reserved.</p>
 </footer> 
-  <!-- ROOMKHOJO PREMIUM PROPERTY DETAILS -->
+  <!-- AponNest PREMIUM PROPERTY DETAILS -->
 
-<dialog id="propertyDetailsDialog" class="details-dialog">
+<dialog id="propertyDetailsDialog" aria-labelledby="propertyDetailsTitle" class="details-dialog">
 
   <div class="details-container">
 
     <div class="details-header">
-      <h2>🏠 Property Details</h2>
+      <h2 id="propertyDetailsTitle">🏠 Property Details</h2>
 
       <button type="button"
-              onclick="closePropertyDetails()">
+              aria-label="Close property details" onclick="closePropertyDetails()">
         ✕
       </button>
     </div>
@@ -804,76 +827,10 @@
 
 </dialog>
 
+<script src="auth-config.js" defer></script>
+<script src="room-listings.js" defer></script>
 <script>
 "use strict";
-
-/* ROOM SEARCH */
-
-function searchRooms() {
-  const location = document.getElementById("searchLocation").value.trim();
-  const type = document.getElementById("accommodationType").value;
-  const budgetSelect = document.getElementById("budget");
-  const genderSelect = document.getElementById("gender");
-  const furnishingSelect = document.getElementById("furnishing");
-
-  if (!location) {
-    alert("Please enter a location!");
-    document.getElementById("searchLocation").focus();
-    return;
-  }
-
-  const results = document.getElementById("searchResults");
-  results.replaceChildren();
-  results.style.display = "block";
-
-  const heading = document.createElement("h3");
-  heading.textContent = "🔍 Your Search Preferences";
-  results.appendChild(heading);
-
-  const details = [
-    ["Location", location],
-    ["Accommodation", type || "Any"],
-    ["Budget", budgetSelect.selectedOptions[0].textContent],
-    ["Gender", genderSelect.selectedOptions[0].textContent],
-    ["Furnishing", furnishingSelect.selectedOptions[0].textContent]
-  ];
-
-  details.forEach(function(item) {
-    const paragraph = document.createElement("p");
-    paragraph.textContent = item[0] + ": " + item[1];
-    results.appendChild(paragraph);
-  });
-
-  const notice = document.createElement("p");
-  notice.className = "search-notice";
-  notice.textContent =
-    "This is a search preview. Live property results will be available after database integration.";
-  results.appendChild(notice);
-
-  const clearButton = document.createElement("button");
-  clearButton.type = "button";
-  clearButton.textContent = "Clear Search";
-  clearButton.className = "secondary-button";
-  clearButton.addEventListener("click", clearSearch);
-  results.appendChild(clearButton);
-
-  results.scrollIntoView({
-    behavior: "smooth",
-    block: "nearest"
-  });
-}
-
-function clearSearch() {
-  document.getElementById("searchLocation").value = "";
-  document.getElementById("accommodationType").value = "";
-  document.getElementById("budget").value = "";
-  document.getElementById("gender").value = "";
-  document.getElementById("furnishing").value = "";
-
-  const results = document.getElementById("searchResults");
-  results.replaceChildren();
-  results.style.display = "none";
-}
 
 /* PROPERTY PHOTO PREVIEW */
 
@@ -965,21 +922,16 @@ function getOwnerLocation() {
 
   navigator.geolocation.getCurrentPosition(
     function(position) {
-      const latitude = position.coords.latitude;
-      const longitude = position.coords.longitude;
-
+      // Keep the existing form preview approximate, never show precise device GPS.
       detectedCoordinates = {
-        latitude: latitude,
-        longitude: longitude
+        latitude: position.coords.latitude.toFixed(2),
+        longitude: position.coords.longitude.toFixed(2)
       };
-
       if (!locationInput.value.trim()) {
-    locationInput.value =
-        detectedCoordinates.latitude.toFixed(6) + ", " +
-        detectedCoordinates.longitude.toFixed(6);
+        locationInput.value = detectedCoordinates.latitude + ", " + detectedCoordinates.longitude;
       }
       status.textContent =
-        "📍 GPS coordinates detected. Please enter or confirm the full property address manually.";
+        "📍 Approximate area only. Please enter or confirm the property address manually.";
     },
 
     function(error) {
@@ -998,7 +950,7 @@ function getOwnerLocation() {
     },
 
     {
-      enableHighAccuracy: true,
+      enableHighAccuracy: false,
       timeout: 15000,
       maximumAge: 0
     }
@@ -1016,7 +968,7 @@ document.getElementById("propertyForm").addEventListener(
 
     status.textContent =
       "Your form is complete, but it has not been submitted. " +
-      "Online property registration will be enabled after we connect RoomKhojo to its database.";
+      "Online property registration will be enabled after we connect AponNest to its database.";
 
     status.scrollIntoView({
       behavior: "smooth",
@@ -1036,10 +988,10 @@ window["showDemoMessage"] = function () {
 
 function showContactMessage() {
   alert(
-    "RoomKhojo contact details will be added before public launch."
+    "AponNest contact details will be added before public launch."
   );
 } 
-  /* ROOMKHOJO PROPERTY NAVIGATION */
+  /* AponNest PROPERTY NAVIGATION */
 
 // Open Google Maps from the tenant's current location
 function openGoogleMapsDirections(destination = "") {
@@ -1074,11 +1026,11 @@ function requestPropertyVisit() {
 
     alert(
         "The exact property location will be available " +
-        "after your booking and RoomKhojo service payment " +
+        "after your booking and AponNest service payment " +
         "have been verified. This feature is not active yet."
     );
 } 
-  /* PREMIUM ROOMKHOJO PHOTO SLIDER */
+  /* PREMIUM AponNest PHOTO SLIDER */
 
 const gallery = document.getElementById("demoGallery");
 
@@ -1115,6 +1067,7 @@ if (gallery) {
         passive: true
     });
 
+    window.addEventListener("resize", updateGallery);
     updateGallery();
 }
   /**
@@ -1123,7 +1076,7 @@ if (gallery) {
  */
   function slideGallery(direction = 1) {
 
-    if (!gallery) return;
+    if (!gallery || !gallery.clientWidth) return;
 
     const total = gallery.querySelectorAll(".gallery-slide").length;
 
@@ -1141,7 +1094,7 @@ if (gallery) {
         behavior: "smooth"
     });
 } 
-  /* ROOMKHOJO PREMIUM PROPERTY DETAILS */
+  /* AponNest PREMIUM PROPERTY DETAILS */
 
 // Open property details popup
 function openPropertyDetails() {

@@ -1,0 +1,29 @@
+# Default deny: only reviewed web assets and release tooling are eligible.
+/*
+!/.gitignore
+!/README.md
+!/admin-dashboard.css
+!/admin-dashboard.html
+!/admin-dashboard.js
+!/auth-config.js
+!/dashboard.css
+!/dashboard.js
+!/index.html
+!/login.css
+!/login.html
+!/login.js
+!/onboarding.css
+!/owner-access.js
+!/owner-dashboard.html
+!/room-listings.js
+!/staff-login.html
+!/staff.js
+!/style.css
+!/tenant-dashboard.css
+!/tenant-dashboard.html
+!/tenant-dashboard.js
+!/tools/
+/tools/*
+!/tools/check-release.mjs
+!/tools/check-publication.mjs
+# No SQL, archives, local reports, credential files, dumps, scripts or identities.

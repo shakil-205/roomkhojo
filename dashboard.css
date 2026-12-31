@@ -1,0 +1,3000 @@
+/* =====================================
+   AponNest PREMIUM+
+   DASHBOARD CSS
+
+   PART 1 OF 5
+
+   OWNER + TENANT DASHBOARD
+===================================== */
+
+
+/* PREMIUM COLORS */
+
+:root {
+
+    --primary: #10a88e;
+
+    --primary-dark: #087d70;
+
+    --navy: #092e3c;
+
+    --navy-light: #164653;
+
+    --background: #f4f8f7;
+
+    --white: #ffffff;
+
+    --text: #173b45;
+
+    --muted: #789096;
+
+    --border: #e3eded;
+
+    --success: #0b8a65;
+
+    --warning: #bd8527;
+
+    --danger: #d35b5b;
+
+    --radius: 18px;
+
+    --shadow:
+        0 12px 35px rgba(
+            11, 52, 61, 0.08
+        );
+
+}
+
+
+/* GLOBAL RESET */
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+
+body {
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background: var(--background);
+
+    color: var(--text);
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+}
+
+
+button,
+input,
+select,
+textarea {
+
+    font: inherit;
+
+}
+
+
+button {
+
+    cursor: pointer;
+
+}
+
+
+a {
+
+    text-decoration: none;
+
+    color: inherit;
+
+}
+
+
+[hidden] {
+
+    display: none !important;
+
+}
+
+
+/* =====================================
+   MAIN DASHBOARD LAYOUT
+===================================== */
+
+.app {
+
+    display: flex;
+
+    min-height: 100vh;
+
+}
+
+
+.app-main {
+
+    flex: 1;
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+/* =====================================
+   PREMIUM SIDEBAR
+===================================== */
+
+.sidebar {
+
+    width: 255px;
+
+    flex-shrink: 0;
+
+    background:
+        linear-gradient(
+            160deg,
+            #092e3c,
+            #0c4b4e,
+            #09685e
+        );
+
+    color: white;
+
+    height: 100vh;
+
+    position: sticky;
+
+    top: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    padding: 25px 15px;
+
+    z-index: 60;
+
+}
+
+
+/* AponNest BRAND */
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    color: white;
+
+    font-size: 22px;
+
+    font-weight: bold;
+
+    margin-bottom: 35px;
+
+}
+
+
+.brand-icon {
+
+    width: 42px;
+
+    height: 42px;
+
+    display: grid;
+
+    place-items: center;
+
+    background: #35c9a6;
+
+    border-radius: 12px;
+
+    color: #073b38;
+
+    font-size: 29px;
+
+}
+
+
+.brand-highlight {
+
+    color: #60e4ba;
+
+}
+
+
+.brand small {
+
+    display: block;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    color: #a4d6cc;
+
+}
+
+
+/* SIDEBAR HEADING */
+
+.side-caption {
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    color: #93bfb8;
+
+    margin: 0 12px 15px;
+
+    font-weight: bold;
+
+}
+
+
+/* NAVIGATION */
+
+.side-nav {
+
+    display: grid;
+
+    gap: 6px;
+
+}
+
+
+.nav-item {
+
+    width: 100%;
+
+    border: none;
+
+    background: transparent;
+
+    color: #c7e4de;
+
+    text-align: left;
+
+    padding: 13px 14px;
+
+    border-radius: 12px;
+
+    font-weight: 600;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    transition: 0.2s;
+
+}
+
+
+.nav-item:hover {
+
+    background: #17645f;
+
+    color: white;
+
+}
+
+
+.nav-item.active {
+
+    background: #177f72;
+
+    color: white;
+
+    border-left: 3px solid #6df0bf;
+
+}
+
+
+/* =====================================
+   SIDEBAR BOTTOM
+===================================== */
+
+.side-bottom {
+
+    margin-top: auto;
+
+}
+
+
+.help-box {
+
+    background: rgba(
+        255, 255, 255, 0.09
+    );
+
+    border: 1px solid rgba(
+        255, 255, 255, 0.15
+    );
+
+    padding: 16px;
+
+    border-radius: 15px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.help-box strong {
+
+    display: block;
+
+    font-size: 13px;
+
+    margin-bottom: 6px;
+
+}
+
+
+.help-box small {
+
+    color: #b5dbd4;
+
+    font-size: 11px;
+
+}
+
+
+/* OWNER PROFILE */
+
+.side-user {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 12px 5px;
+
+    border-top: 1px solid #386d69;
+
+}
+
+
+.side-user strong {
+
+    display: block;
+
+    font-size: 12px;
+
+}
+
+
+.side-user small {
+
+    display: block;
+
+    font-size: 10px;
+
+    color: #a8d6cd;
+
+}
+
+
+/* PROFILE AVATAR */
+
+.avatar {
+
+    width: 40px;
+
+    height: 40px;
+
+    border-radius: 12px;
+
+    background: #d9f8eb;
+
+    color: #087e70;
+
+    display: grid;
+
+    place-items: center;
+
+    font-weight: bold;
+
+    flex-shrink: 0;
+
+}
+
+
+/* =====================================
+   END OF CSS PART 1
+===================================== */
+/* =====================================
+   AponNest PREMIUM+
+   DASHBOARD CSS
+
+   PART 2 OF 5
+
+   HEADER, SUMMARY CARDS & BUTTONS
+===================================== */
+
+
+/* =====================================
+   PREMIUM TOP HEADER
+===================================== */
+
+.topbar {
+
+    min-height: 75px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid var(--border);
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 15px 30px;
+
+    gap: 15px;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 35;
+
+}
+
+
+.top-left {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+
+.top-trail {
+
+    font-size: 13px;
+
+    color: var(--muted);
+
+}
+
+
+.top-trail strong {
+
+    color: var(--navy);
+
+    font-weight: bold;
+
+}
+
+
+.top-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+
+/* PREMIUM STATUS */
+
+.live-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    background: #e5f8ef;
+
+    color: #098466;
+
+    border-radius: 30px;
+
+    padding: 7px 13px;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+}
+
+
+/* DASHBOARD SWITCH BUTTON */
+
+.switch-link {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 9px 13px;
+
+    border-radius: 10px;
+
+    background: #eef8f5;
+
+    color: #087e70;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    border: 1px solid #d6ece4;
+
+}
+
+
+.switch-link:hover {
+
+    background: #d7f3e8;
+
+}
+
+
+/* NOTIFICATION BUTTON */
+
+.icon-button {
+
+    width: 38px;
+
+    height: 38px;
+
+    display: grid;
+
+    place-items: center;
+
+    background: #edf7f4;
+
+    color: #0d625b;
+
+    border: none;
+
+    border-radius: 11px;
+
+    font-size: 19px;
+
+}
+
+
+/* =====================================
+   MAIN DASHBOARD CONTENT
+===================================== */
+
+.content {
+
+    width: 100%;
+
+    max-width: 1500px;
+
+    margin: 0 auto;
+
+    padding: 30px;
+
+    flex: 1;
+
+}
+
+
+/* =====================================
+   DASHBOARD PAGE HEADING
+===================================== */
+
+.page-heading {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.overline {
+
+    color: var(--primary-dark);
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.page-heading h1 {
+
+    font-size: 28px;
+
+    color: var(--navy);
+
+    font-weight: 800;
+
+    margin-bottom: 6px;
+
+}
+
+
+.page-heading p {
+
+    font-size: 13px;
+
+    color: var(--muted);
+
+}
+
+
+/* =====================================
+   DEMO INFORMATION BANNER
+===================================== */
+
+.demo-banner {
+
+    background: #fff7e7;
+
+    color: #94691d;
+
+    border: 1px solid #f1dfb3;
+
+    border-radius: 12px;
+
+    padding: 13px 16px;
+
+    font-size: 12px;
+
+    margin-bottom: 22px;
+
+}
+
+
+/* =====================================
+   DASHBOARD SUMMARY GRID
+===================================== */
+
+.stats-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 16px;
+
+    margin-bottom: 25px;
+
+}
+
+
+/* SUMMARY CARDS */
+
+.stat-card {
+
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+
+    padding: 20px;
+
+    box-shadow: var(--shadow);
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+
+/* PREMIUM SUMMARY CARD */
+
+.stat-card.emphasis {
+
+    background:
+        linear-gradient(
+            135deg,
+            #092e3c,
+            #087e70
+        );
+
+    color: #ffffff;
+
+    border: none;
+
+}
+
+
+/* CARD LABEL */
+
+.stat-meta {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 12px;
+
+    color: var(--muted);
+
+    font-weight: bold;
+
+    margin-bottom: 15px
+}
+.stat-card.emphasis .stat-meta {
+
+    color: #c5f0e3;
+
+}
+
+
+/* CARD ICON */
+
+.stat-icon {
+
+    width: 35px;
+
+    height: 35px;
+
+    display: grid;
+
+    place-items: center;
+
+    background: #e6f8f0;
+
+    color: #087e70;
+
+    border-radius: 11px;
+
+    font-size: 19px;
+
+}
+
+
+.stat-card.emphasis .stat-icon {
+
+    background: rgba(255,255,255,0.15);
+
+    color: #ffffff;
+
+}
+
+
+/* CARD NUMBER */
+
+.stat-number {
+
+    font-size: 28px;
+
+    font-weight: 800;
+
+    line-height: 1.2;
+
+    color: var(--navy);
+
+}
+
+
+.stat-card.emphasis .stat-number {
+
+    color: #ffffff;
+
+}
+
+
+/* CARD FOOTER */
+
+.stat-foot {
+
+    font-size: 11px;
+
+    color: var(--muted);
+
+    margin-top: 12px;
+
+}
+
+
+.stat-card.emphasis .stat-foot {
+
+    color: #b8e7dd;
+
+}
+
+/* =====================================
+   PREMIUM CONTENT CARDS
+===================================== */
+
+.card {
+
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+
+    padding: 22px;
+
+    box-shadow: var(--shadow);
+
+    margin-bottom: 18px;
+
+}
+
+
+.card-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-bottom: 18px;
+
+}
+
+
+.card-header h2 {
+
+    color: var(--navy);
+
+    font-size: 18px;
+
+    margin: 0;
+
+}
+
+
+.card-sub {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    margin-top: 5px;
+
+}
+/* =====================================
+   PREMIUM ACTION BUTTONS
+===================================== */
+
+.btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 42px;
+
+    padding: 11px 18px;
+
+    border-radius: 11px;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    border: 1px solid transparent;
+
+    transition: 0.2s;
+
+}
+
+
+/* PRIMARY BUTTON */
+
+.btn.primary {
+
+    background: var(--primary);
+
+    color: #ffffff;
+
+}
+
+
+.btn.primary:hover {
+
+    background: var(--primary-dark);
+
+}
+
+
+/* SECONDARY BUTTON */
+
+.btn.ghost {
+
+    background: #ffffff;
+
+    color: var(--navy);
+
+    border-color: var(--border);
+
+}
+
+
+/* SOFT GREEN BUTTON */
+
+.btn.soft {
+
+    background: #e5f8ef;
+
+    color: var(--primary-dark);
+
+}
+
+
+/* DANGER BUTTON */
+
+.btn.danger {
+
+    background: #fff0ee;
+
+    color: var(--danger);
+
+}
+
+
+/* DISABLED BUTTONS */
+
+.btn:disabled {
+
+    opacity: 0.5;
+
+    cursor: not-allowed;
+
+}
+
+
+/* =====================================
+   DASHBOARD GRID LAYOUT
+===================================== */
+
+.grid-two {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.7fr)
+        minmax(270px, 1fr);
+
+    gap: 18px;
+
+    align-items: start;
+
+}
+
+
+.grid-25 {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+
+}
+
+/* =====================================
+   PREMIUM PROPERTY HERO
+===================================== */
+
+.hero-panel {
+
+    background:
+        linear-gradient(
+            120deg,
+            #092e3c,
+            #087e70
+        );
+
+    color: #ffffff;
+
+    border-radius: 20px;
+
+    padding: 28px;
+
+    margin-bottom: 24px;
+
+}
+
+
+.hero-panel h2 {
+
+    font-size: 24px;
+
+    color: #ffffff;
+
+    margin-bottom: 10px;
+
+}
+
+
+.hero-panel p {
+
+    font-size: 13px;
+
+    color: #c8e8e2;
+
+    margin-bottom: 18px;
+
+}
+
+/* =====================================
+   DASHBOARD FOOTER
+===================================== */
+
+.app-footer {
+
+    padding: 20px 30px;
+
+    color: #8ca4a5;
+
+    font-size: 11px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+}
+
+
+/* =====================================
+   END OF CSS PART 2
+===================================== */
+/* =====================================
+   AponNest PREMIUM+
+   DASHBOARD CSS - PART 3 OF 5
+
+   BUILDINGS, FLOORS AND ROOMS
+===================================== */
+
+
+/* =====================================
+   BUILDING MANAGEMENT
+===================================== */
+
+.buildings-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.building-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.building-cover {
+    height: 115px;
+    padding: 20px;
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #092e3c,
+        #0b9b82
+    );
+
+    position: relative;
+}
+
+.cover-symbol {
+    position: absolute;
+    right: 20px;
+    bottom: 10px;
+    font-size: 48px;
+    opacity: 0.5;
+}
+
+.building-body {
+    padding: 18px;
+}
+
+.building-body h3 {
+    color: var(--navy);
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.building-body p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.building-stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+}
+
+.building-stats strong {
+    display: block;
+    color: var(--navy);
+    font-size: 15px;
+}
+
+.building-cta {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+}
+
+
+/* =====================================
+   PROPERTY INFORMATION
+===================================== */
+
+.info-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 20px;
+}
+
+.info-chip {
+    padding: 9px 12px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.info-chip strong {
+    color: var(--navy);
+}
+
+
+/* =====================================
+   FLOOR SELECTION
+===================================== */
+
+.floor-tabs {
+    display: flex;
+    gap: 9px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.tab {
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--muted);
+    border-radius: 11px;
+    padding: 11px 16px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.tab:hover {
+    background: #eefaf5;
+}
+
+.tab.active {
+    color: #087e70;
+    background: #e5f8ef;
+    border-color: #9de4cf;
+}
+
+
+/* =====================================
+   ROOM GRID
+===================================== */
+
+.rooms-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+
+/* INDIVIDUAL ROOM CARD */
+
+.room-tile {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    text-align: left;
+    min-height: 165px;
+    transition: 0.2s;
+}
+
+.room-tile:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+}
+
+.room-tile-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.room-tile strong {
+    color: var(--navy);
+    font-size: 18px;
+}
+
+.room-tile p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.room-tile .room-rent {
+    color: var(--primary-dark);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.room-open {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--primary-dark);
+    font-weight: bold;
+}
+
+
+/* =====================================
+   ROOM STATUS BADGES
+===================================== */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.badge.available,
+.badge.paid,
+.badge.verified {
+    color: #087d57;
+    background: #e2f8eb;
+}
+
+.badge.occupied {
+    color: #3869a5;
+    background: #e8f0fc;
+}
+
+.badge.pending,
+.badge.partial {
+    color: #a97718;
+    background: #fff2d9;
+}
+
+.badge.overdue {
+    color: #bb4949;
+    background: #ffeded;
+}
+
+.badge.upcoming,
+.badge.draft {
+    color: #718999;
+    background: #edf3f6;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    background: currentColor;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+
+/* =====================================
+   SEARCH AND FILTERS
+===================================== */
+
+.filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter-row input,
+.filter-row select {
+    padding: 11px 13px;
+    background: white;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    min-height: 43px;
+    max-width: 100%;
+}
+
+.filter-row input {
+    flex: 1;
+    min-width: 170px;
+}
+
+
+/* =====================================
+   END OF CSS PART 3
+===================================== */
+/* =====================================
+   AponNest PREMIUM+
+   DASHBOARD CSS - PART 4 OF 5
+
+   TENANTS, RENT, BILLS & INVOICES
+===================================== */
+
+
+/* =====================================
+   RENT LEDGER TABLE
+===================================== */
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: white;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 12px;
+}
+
+th {
+    background: #f5faf8;
+    color: #6d888d;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 14px;
+    white-space: nowrap;
+}
+
+td {
+    padding: 14px;
+    border-top: 1px solid var(--border);
+    white-space: nowrap;
+    color: var(--text);
+}
+
+tbody tr:hover {
+    background: #f8fcfa;
+}
+
+.t-link {
+    border: none;
+    background: none;
+    color: var(--primary-dark);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.amount {
+    font-weight: bold;
+    color: var(--navy);
+}
+
+
+/* =====================================
+   TENANT RECORD CARDS
+===================================== */
+
+.tenant-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 17px;
+    margin-bottom: 12px;
+}
+
+.tenant-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.tenant-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #dff8ee;
+    color: #087e70;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.tenant-name {
+    font-weight: bold;
+    font-size: 15px;
+    color: var(--navy);
+}
+
+.tenant-info {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.tenant-details {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+
+/* =====================================
+   RECORD DETAILS
+===================================== */
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.detail-row strong {
+    color: var(--navy);
+    text-align: right;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+
+/* =====================================
+   PAYMENT HISTORY TIMELINE
+===================================== */
+
+.timeline {
+    display: grid;
+    gap: 2px;
+}
+
+.timeline-row {
+    display: flex;
+    gap: 13px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.timeline-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--primary);
+    margin-top: 5px;
+    flex-shrink: 0;
+}
+
+.timeline-content {
+    flex: 1;
+}
+
+.timeline-content strong {
+    display: block;
+    font-size: 12px;
+    color: var(--navy);
+}
+
+.timeline-content small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+}
+/* =====================================
+   MONTHLY RENT CARDS
+===================================== */
+
+.rent-months {
+    display: grid;
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.month-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px;
+}
+
+.month-card strong {
+    display: block;
+    font-size: 14px;
+    color: var(--navy);
+    margin-bottom: 6px;
+}
+
+.month-card .badge {
+    margin-top: 10px;
+}
+
+.month-card p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* =====================================
+   ELECTRICITY AND WATER BILLS
+===================================== */
+
+.bill-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 18px;
+    margin-bottom: 12px;
+}
+
+.bill-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.bill-title {
+    font-weight: bold;
+    font-size: 14px;
+    color: var(--navy);
+}
+
+.bill-amount {
+    font-weight: bold;
+    font-size: 20px;
+    color: var(--primary-dark);
+}
+
+.bill-description {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* =====================================
+   ADDITIONAL UTILITY CHARGES
+===================================== */
+
+.utility-list {
+    display: grid;
+    gap: 10px;
+}
+
+.utility-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: #f8fcfa;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 12px;
+}
+
+.utility-item strong {
+    color: var(--navy);
+}
+
+.utility-item small {
+    display: block;
+    color: var(--muted);
+}
+
+/* =====================================
+   ADVANCE RENT PAYMENT DESIGN
+===================================== */
+
+.pay-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: #e8f9f1;
+    border: 1px solid #ccefe1;
+    padding: 19px;
+    border-radius: 15px;
+    margin: 15px 0;
+}
+
+.pay-summary strong {
+    display: block;
+    font-size: 22px;
+    color: var(--primary-dark);
+}
+
+.plan-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.plan-row select {
+    padding: 11px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+}
+/* =====================================
+   PAYMENT OPTIONS - DESIGN ONLY
+===================================== */
+
+.payment-options {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.pay-option {
+    background: #f8fcfa;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 17px 10px;
+    text-align: center;
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.pay-option span {
+    display: block;
+    font-size: 27px;
+}
+
+.pay-option b {
+    display: block;
+    font-size: 12px;
+    color: var(--navy);
+}
+
+.pay-option small {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+/* =====================================
+   PREMIUM INVOICE DESIGN
+===================================== */
+
+.invoice-sheet {
+    background: white;
+    color: var(--text);
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+}
+
+.invoice-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--primary);
+}
+
+.invoice-head h1 {
+    font-size: 23px;
+    color: var(--primary-dark);
+}
+
+.invoice-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.invoice-grid div {
+    background: #f4faf8;
+    padding: 13px;
+    border-radius: 10px;
+}
+
+.invoice-total {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+    font-size: 21px;
+    font-weight: bold;
+    color: var(--primary-dark);
+}
+
+.invoice-watermark {
+    color: var(--warning);
+    font-weight: bold;
+    text-transform: uppercase;
+}
+/* =====================================
+   EXPENSES AND REPORTS
+===================================== */
+
+.progress-track {
+    height: 9px;
+    background: #e3f0ec;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 30px;
+}
+
+.meter {
+    margin: 15px 0;
+}
+
+.meter-head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 7px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* =====================================
+   END OF CSS PART 4
+===================================== */
+/* =====================================
+   AponNest PREMIUM+
+   DASHBOARD CSS - PART 5 OF 5
+
+   MOBILE, POPUPS & FINAL DESIGN
+===================================== */
+
+
+/* =====================================
+   ROOM DETAILS PANEL
+===================================== */
+
+.detail-drawer {
+    position: fixed;
+
+    top: 0;
+    right: 0;
+    bottom: 0;
+
+    width: min(100%, 480px);
+
+    background: white;
+
+    z-index: 100;
+
+    overflow-y: auto;
+
+    box-shadow:
+        -15px 0 45px rgba(0,0,0,0.18);
+}
+
+.drawer-backdrop {
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(5,35,45,0.55);
+
+    z-index: 90;
+}
+
+.drawer-header {
+    background: linear-gradient(
+        135deg,
+        #092e3c,
+        #087e70
+    );
+
+    color: white;
+
+    padding: 25px;
+
+    position: relative;
+}
+
+.drawer-header h2 {
+    font-size: 24px;
+    color: white;
+}
+
+.drawer-header p {
+    color: #c7e8df;
+    font-size: 12px;
+}
+
+.drawer-body {
+    padding: 22px;
+}
+
+.drawer-close {
+    position: absolute;
+
+    top: 15px;
+    right: 15px;
+
+    width: 35px;
+    height: 35px;
+
+    background: rgba(255,255,255,0.2);
+
+    border: none;
+    border-radius: 10px;
+
+    color: white;
+
+    font-size: 20px;
+}
+
+.details-table {
+    display: grid;
+    gap: 5px;
+}
+
+.divider {
+    height: 1px;
+
+    background: var(--border);
+
+    margin: 20px 0;
+}
+
+
+/* =====================================
+   POPUP MODALS
+===================================== */
+
+.modal-backdrop {
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(5,35,45,0.6);
+
+    z-index: 110;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 15px;
+}
+
+.modal-card {
+    background: white;
+
+    width: 100%;
+    max-width: 520px;
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding: 24px;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,0.2);
+}
+
+.modal-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    color: var(--navy);
+    font-size: 20px;
+}
+
+.close-btn {
+    background: #eff7f4;
+
+    border: none;
+
+    border-radius: 10px;
+
+    padding: 7px 12px;
+
+    font-size: 20px;
+
+    color: var(--navy);
+}
+
+
+/* =====================================
+   FORMS
+===================================== */
+
+.form-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 15px;
+}
+
+.field {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+
+    margin-bottom: 14px;
+}
+
+.field label {
+    font-size: 12px;
+
+    font-weight: bold;
+
+    color: var(--navy);
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    background: #fbfdfc;
+
+    color: var(--text);
+
+    outline: none;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: var(--primary);
+}
+
+.field textarea {
+    min-height: 90px;
+
+    resize: vertical;
+}
+
+.field-help {
+    color: var(--muted);
+
+    font-size: 11px;
+}
+
+.wide {
+    grid-column: 1 / -1;
+}
+
+
+/* =====================================
+   NOTIFICATION MESSAGES
+===================================== */
+
+.toast {
+    position: fixed;
+
+    right: 20px;
+    bottom: 25px;
+
+    max-width: 320px;
+
+    background: var(--navy);
+
+    color: white;
+
+    padding: 14px 20px;
+
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+
+    z-index: 200;
+
+    opacity: 0;
+
+    transform: translateY(20px);
+
+    pointer-events: none;
+
+    transition: 0.3s;
+}
+
+.toast.visible {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+/* =====================================
+   EMPTY RECORDS
+===================================== */
+
+.empty-state {
+    text-align: center;
+
+    padding: 35px 20px;
+
+    color: var(--muted);
+}
+
+.empty-icon {
+    width: 65px;
+    height: 65px;
+
+    background: #e5f8ef;
+
+    color: var(--primary-dark);
+
+    border-radius: 18px;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 30px;
+
+    margin: 0 auto 15px;
+}
+
+.empty-state h3 {
+    color: var(--navy);
+
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    font-size: 12px;
+}
+
+
+/* =====================================
+   IMPORTANT INFORMATION BOXES
+===================================== */
+
+.note-box {
+    background: #eaf8f2;
+
+    color: #287564;
+
+    border: 1px solid #ccefe1;
+
+    border-radius: 12px;
+
+    padding: 14px;
+  
+    font-size: 12px;
+}
+
+.caution-box {
+    background: #fff8e9;
+
+    color: #9d752b;
+
+    border: 1px solid #f3e4bd;
+
+    border-radius: 12px;
+
+    padding: 14px;
+
+    font-size: 12px;
+}
+
+/* =====================================
+   QUICK ACTIONS
+===================================== */
+
+.feature-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.feature-action {
+    background: #f8fcfa;
+
+    border: 1px solid var(--border);
+
+    border-radius: 14px;
+
+    padding: 15px 10px;
+
+    text-align: center;
+
+    color: var(--navy);
+
+    font-size: 12px;
+
+    font-weight: bold;
+}
+
+.feature-action span {
+    display: block;
+
+    font-size: 24px;
+
+    color: var(--primary-dark);
+
+    margin-bottom: 6px;
+}
+/* =====================================
+   MOBILE NAVIGATION
+===================================== */
+
+.mobile-only {
+    display: none;
+}
+
+.bottom-nav {
+    display: none;
+}
+
+
+/* =====================================
+   TABLET RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1200px) {
+
+    .stats-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .rooms-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .feature-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+/* =====================================
+   MOBILE RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        position: fixed;
+
+        top: 0;
+        left: 0;
+
+        transform: translateX(-100%);
+
+        transition: transform 0.3s;
+
+        box-shadow:
+            15px 0 40px rgba(0,0,0,0.15);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .mobile-only {
+        display: initial;
+    }
+
+    .topbar {
+        min-height: 65px;
+
+        padding: 12px 16px;
+    }
+
+    .content {
+        padding: 20px 15px;
+    }
+
+    .grid-two {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-25 {
+        grid-template-columns: 1fr;
+    }
+
+    .buildings-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* MOBILE BOTTOM NAVIGATION */
+
+    .bottom-nav {
+        position: fixed;
+
+        bottom: 0;
+        left: 0;
+        right: 0;
+
+        background: white;
+
+        display: flex;
+
+        justify-content: space-around;
+
+        padding:
+            9px 5px
+            calc(9px + env(safe-area-inset-bottom));
+
+        border-top: 1px solid var(--border);
+
+        box-shadow:
+            0 -5px 20px rgba(0,0,0,0.08);
+
+        z-index: 50;
+    }
+
+    .bottom-nav button {
+        border: none;
+
+        background: transparent;
+
+        color: var(--muted);
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        justify-content: center;
+
+        gap: 3px;
+
+        font-size: 10px;
+
+        font-weight: bold;
+
+        min-width: 55px;
+    }
+
+    .bottom-nav button span {
+        font-size: 21px;
+    }
+
+    .bottom-nav button.active {
+        color: var(--primary-dark);
+    }
+
+    .app-footer {
+        padding-bottom: 95px;
+    }
+
+    .toast {
+        bottom: 85px;
+
+        right: 12px;
+        left: 12px;
+
+        max-width: none;
+    }
+
+}
+/* =====================================
+   SMALL MOBILE SCREENS
+===================================== */
+
+@media (max-width: 600px) {
+
+    .stats-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+
+    .stat-number {
+        font-size: 23px;
+    }
+
+    .stat-meta {
+        font-size: 10px;
+    }
+
+    .page-heading h1 {
+        font-size: 24px;
+    }
+
+    .top-actions {
+        gap: 7px;
+    }
+
+    .top-actions .live-badge {
+        display: none;
+    }
+
+    .switch-link {
+        font-size: 10px;
+
+        padding: 7px 9px;
+    }
+
+    .rooms-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+
+    .room-tile {
+        padding: 13px;
+
+        min-height: 150px;
+    }
+
+    .room-tile strong {
+        font-size: 16px;
+    }
+
+    .room-tile p {
+        font-size: 11px;
+    }
+
+    .rent-months {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .feature-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wide {
+        grid-column: auto;
+    }
+
+    .payment-options {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: 7px;
+    }
+
+    .pay-option {
+        padding: 12px 5px;
+    }
+
+    .pay-option b {
+        font-size: 10px;
+    }
+
+    .modal-card {
+        padding: 18px;
+    }
+
+    .app-footer {
+        font-size: 10px;
+
+        flex-direction: column;
+    }
+
+}
+
+/* =====================================
+   PRINTABLE INVOICES
+===================================== */
+
+.print-host {
+    display: none;
+}
+
+@media print {
+
+    body {
+        background: white !important;
+    }
+
+    .sidebar,
+    .topbar,
+    .bottom-nav,
+    .content,
+    .app-footer,
+    .modal-backdrop,
+    .detail-drawer,
+    .drawer-backdrop,
+    .toast {
+        display: none !important;
+    }
+
+    .app,
+    .app-main {
+        display: block !important;
+    }
+
+    .print-host {
+        display: block !important;
+
+        width: 100%;
+
+        padding: 25px;
+    }
+
+    .invoice-sheet {
+        border: none;
+
+        box-shadow: none;
+    }
+
+}
+/* AponNest PREMIUM+ ADD BUILDING MODAL */
+
+.rk-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0, 0, 0, 0.65);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+.rk-modal-box {
+    background: #ffffff;
+    width: 100%;
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+
+    padding: 24px;
+    border-radius: 20px;
+    box-sizing: border-box;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.rk-modal-box h2 {
+    color: #073b45;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.rk-modal-box p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+.rk-modal-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rk-modal-box label {
+    font-weight: 600;
+    color: #334155;
+}
+
+.rk-modal-box input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+.rk-modal-box button {
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #0fa58e;
+    color: white;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.rk-modal-box button[type="button"] {
+    background: #e2e8f0;
+    color: #334155;
+}
+/* =====================================
+   AponNest PREMIUM+ ADD ROOM MODAL
+===================================== */
+
+.rk-modal[hidden] {
+    display: none !important;
+}
+
+.rk-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 16px;
+
+    background: rgba(5, 20, 35, 0.75);
+
+    backdrop-filter: blur(8px);
+}
+
+.rk-modal-content {
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    background: #ffffff;
+    border-radius: 20px;
+
+    padding: 24px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.rk-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.rk-modal-header h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #102a43;
+}
+
+.rk-modal-close {
+    width: 36px;
+    height: 36px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #f1f5f9;
+    color: #334155;
+
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.rk-modal-subtitle {
+    margin-bottom: 22px;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    color: #64748b;
+}
+/* PREMIUM+ ROOM FORM FIELDS */
+
+#rkPremiumRoomForm {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+#rkPremiumRoomForm .rk-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#rkPremiumRoomForm label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+#rkPremiumRoomForm input,
+#rkPremiumRoomForm select,
+#rkPremiumRoomForm textarea {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 13px 14px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+
+    background: #f8fafc;
+    color: #0f172a;
+
+    font-size: 15px;
+    font-family: inherit;
+
+    outline: none;
+    transition: 0.2s ease;
+}
+
+#rkPremiumRoomForm input:focus,
+#rkPremiumRoomForm select:focus,
+#rkPremiumRoomForm textarea:focus {
+    border-color: #0d9488;
+    background: #ffffff;
+
+    box-shadow:
+        0 0 0 3px rgba(13, 148, 136, 0.12);
+}
+
+#rkPremiumRoomForm textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+/* ==================================
+   PREMIUM+ ROOM FORM BUTTONS
+================================== */
+
+.rk-form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.rk-btn-cancel,
+.rk-btn-save {
+    flex: 1;
+    padding: 14px 16px;
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* CANCEL BUTTON */
+
+.rk-btn-cancel {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.rk-btn-cancel:hover {
+    background: #e2e8f0;
+}
+
+/* SAVE ROOM BUTTON */
+
+.rk-btn-save {
+    background: linear-gradient(
+        135deg,
+        #0d9488,
+        #047857
+    );
+
+    color: #ffffff;
+
+    box-shadow:
+        0 6px 18px rgba(13, 148, 136, 0.2);
+}
+
+.rk-btn-save:hover {
+    filter: brightness(1.08);
+}
+
+.rk-btn-save:active,
+.rk-btn-cancel:active {
+    transform: scale(0.98);
+}
+/* =====================================
+   FIX PREMIUM+ ROOM MODAL LAYOUT
+===================================== */
+
+#rkAddRoomModal {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 99999 !important;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+#rkAddRoomModal[hidden] {
+    display: none !important;
+}
+
+#rkAddRoomModal .rk-modal-content {
+    display: block !important;
+
+    width: 100% !important;
+    max-width: 520px !important;
+    max-height: 90dvh;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    box-sizing: border-box;
+}
+
+#rkPremiumRoomForm {
+    display: flex !important;
+    flex-direction: column !important;
+
+    width: 100% !important;
+    gap: 16px;
+}
+
+#rkPremiumRoomForm .rk-form-group {
+    display: flex !important;
+    flex-direction: column !important;
+
+    width: 100% !important;
+    min-width: 0;
+}
+/* =====================================
+   END OF AponNest PREMIUM+ CSS
+===================================== */
+
+/* Allow long property names and room badges to reflow. */
+.sidebar { height: 100dvh; overflow-y: auto; overscroll-behavior: contain; }
+.sidebar > * { flex-shrink: 0; }
+#sidebarBackdrop { display: none; }
+.app-main .content, .top-left, .building-card, .card, .room-tile,
+.room-tile-top > *, .stat-card, .table-wrap { min-width: 0; }
+.room-tile-top, .floor-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.floor-actions { margin-block: 16px; }
+.rooms-grid + .btn { margin-top: 16px; }
+.room-tile, .building-body h3, .page-heading, .stat-number { overflow-wrap: anywhere; }
+.rk-modal-box { max-width: 100%; max-height: 90dvh; overflow-y: auto; }
+@media (max-width: 900px) {
+    body.sidebar-open { overflow: hidden; }
+    .sidebar { max-width: 88vw; }
+    .sidebar:not(.open) { visibility: hidden; }
+    body.sidebar-open #sidebarBackdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 55;
+        border: 0;
+        background: rgb(9 46 60 / 40%);
+    }
+    .bottom-nav { padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
+    .bottom-nav button { flex: 1; min-width: 0; padding-inline: 2px; }
+}
+@media (max-width: 600px) {
+    .topbar { padding-inline: 12px; gap: 8px; }
+    .top-trail { font-size: 0; }
+    .top-trail strong { font-size: 14px; overflow-wrap: anywhere; }
+    .page-heading { flex-wrap: wrap; gap: 12px; }
+    .stat-number { font-size: clamp(17px, 5vw, 23px); }
+}
+@media (max-width: 400px) {
+    .rooms-grid { grid-template-columns: minmax(0, 1fr); }
+    .top-trail { display: none; }
+    .room-tile { min-height: auto; }
+}
+
+/* Owner entry and explicit, non-persistent preview */
+.owner-access {
+    max-width: 640px;
+    overflow-wrap: anywhere;
+}
+
+.owner-access .brand {
+    margin-bottom: 22px;
+}
+
+.owner-access .card {
+    margin-top: 18px;
+}
+
+.owner-access h2 {
+    font-size: 18px;
+    color: var(--navy);
+}
+
+.owner-access .card p {
+    margin: 6px 0 16px;
+}
+
+.owner-actions,
+.owner-demo-notice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.owner-access .btn,
+.owner-demo-notice .btn {
+    min-height: 46px;
+}
+
+.owner-access .btn.primary {
+    background: var(--primary-dark);
+}
+
+.app-main .owner-demo-notice {
+    justify-content: space-between;
+    margin: 14px 15px 0;
+}
+
+#ownerInventory {
+    margin-block: 24px;
+}
+
+#ownerInventory summary {
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+    color: var(--primary-dark);
+    cursor: pointer;
+    font-weight: 700;
+}
+
+#ownerInventory .room-tile {
+    min-height: 0;
+    margin-bottom: 12px;
+}
+
+#ownerOperation:not(:empty), .publication-controls {
+    padding: 14px;
+    margin: 12px 0;
+    background: #edf8f6;
+    color: #123d45;
+    border: 1px solid #c1e4df;
+    border-radius: 14px;
+    overflow-wrap: anywhere;
+}
+.publication-controls { display: grid; gap: 10px; min-width: 0; }
+.publication-controls select, .publication-controls .btn {
+    width: 100%; min-width: 0; min-height: 46px;
+    white-space: normal; font-size: 16px; padding: 10px;
+}
+.publication-controls select { color: inherit; border: 1px solid #8fbbb6; border-radius: 10px; }
+.publication-controls label { display: grid; gap: 6px; font-weight: 600; }
+#ownerInventory[aria-busy="true"] .publication-controls { opacity: .7; }
+#ownerInventory .card { overflow-wrap: anywhere; }
+#ownerAccess [hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

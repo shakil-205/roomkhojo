@@ -1,7 +1,7 @@
 "use strict";
 
 /* ==========================================
-   ROOMKHOJO PREMIUM+ AUTHENTICATION
+   AponNest PREMIUM+ AUTHENTICATION
 
    Tenant and Property Owner Login
    Supabase Authentication Integration
@@ -71,11 +71,11 @@ const $ = (id) =>
 
         login: [
             "Welcome Back",
-            "Sign in to continue your RoomKhojo journey."
+            "Sign in to continue your AponNest journey."
         ],
 
         register: [
-            "Join RoomKhojo",
+            "Join AponNest",
             "Create your tenant or property owner account."
         ],
 
@@ -91,7 +91,7 @@ const $ = (id) =>
 
         forgot: [
             "Reset Your Password",
-            "Recover your RoomKhojo account."
+            "Recover your AponNest account."
         ],
 
         newPassword: [
@@ -100,7 +100,7 @@ const $ = (id) =>
         ],
 
         signedIn: [
-            "Welcome to RoomKhojo",
+            "Welcome to AponNest",
             "Your account is authenticated."
         ]
 
@@ -138,6 +138,17 @@ const $ = (id) =>
     function showView(name) {
 
         currentView = name;
+  // CONTROL GOOGLE LOGIN VISIBILITY
+
+const googleSection =
+    document.querySelector(".google-login-section");
+
+if (googleSection) {
+    googleSection.style.display =
+        ["login", "register"].includes(name)
+            ? ""
+            : "none";
+}
 
         Object.keys(forms).forEach((key) => {
 
@@ -374,7 +385,7 @@ const $ = (id) =>
 
                 "Acode Preview is for testing the design. " +
                 "Real login requires your published HTTPS " +
-                "RoomKhojo website.",
+                "AponNest website.",
 
                 "info"
 
@@ -435,10 +446,7 @@ const $ = (id) =>
 
         } catch (error) {
 
-            console.error(
-                "RoomKhojo authentication error:",
-                error
-            );
+            console.error("AponNest authentication error.");
 
 
             showMessage(
@@ -562,10 +570,7 @@ const $ = (id) =>
 
         } catch (error) {
 
-            console.error(
-                "CAPTCHA initialization failed:",
-                error
-            );
+            console.error("CAPTCHA initialization failed.");
 
         }
 
@@ -771,6 +776,58 @@ const $ = (id) =>
             );
 
         });
+      /* ======================================
+   GOOGLE OAUTH LOGIN
+====================================== */
+
+async function signInWithGoogle() {
+
+    if (!authReady() || isBusy) {
+        return;
+    }
+
+    const button = $("googleLoginBtn");
+
+    if (!button) return;
+
+    isBusy = true;
+    button.disabled = true;
+
+    try {
+
+        const redirectUrl = new URL(
+            "login.html",
+            location.href
+        ).href;
+
+        const { error } =
+            await supabaseClient.auth.signInWithOAuth({
+
+                provider: "google",
+
+                options: {
+                    redirectTo: redirectUrl
+                }
+
+            });
+
+        if (error) {
+            throw error;
+        }
+
+    } catch (error) {
+
+        showMessage(
+            "Google sign-in failed. Please try again.",
+            "error"
+        );
+
+        button.disabled = false;
+        isBusy = false;
+
+    }
+
+}
 
 
     /* ======================================
@@ -907,7 +964,7 @@ const $ = (id) =>
 
             user.phone ||
 
-            "RoomKhojo User";
+            "AponNest User";
 
 
         $("loginPassword").value = "";
@@ -1257,6 +1314,10 @@ const $ = (id) =>
 
                 resetCaptcha("captchaForgot");
 
+                if (error && (!error.status || error.status >= 500)) {
+                    showMessage('Recovery service unavailable. Please try again later.', 'error');
+                    return;
+                }
 
                 if (error?.status === 429) {
 
@@ -1408,7 +1469,11 @@ const $ = (id) =>
                 forms.newPassword.reset();
 
 
-                await supabaseClient.auth.signOut();
+                const { error: signOutError } = await supabaseClient.auth.signOut();
+                if (signOutError) {
+                    showMessage('Password updated, but sign-out failed. Sign out before leaving this device.', 'error');
+                    return;
+                }
 
 
                 showView("login");
@@ -1675,10 +1740,7 @@ const $ = (id) =>
             })
             .catch((/** @type {Error} */ error) => {
 
-                console.error(
-                    "Unable to restore session:",
-                    error
-                );
+                console.error("Unable to restore session.");
 
             });
 
@@ -1693,6 +1755,21 @@ const $ = (id) =>
 
 
     initializeSupabase();
+  
+     /* ACTIVATE GOOGLE LOGIN BUTTON */
+
+const googleLoginButton = $("googleLoginBtn");
+
+if (googleLoginButton) {
+
+    googleLoginButton.addEventListener(
+        "click",
+        signInWithGoogle
+    );
+
+    googleLoginButton.disabled = !supabaseClient;
+
+}
 
 
     /* CAPTCHA will load when enabled */

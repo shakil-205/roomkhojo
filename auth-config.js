@@ -1,7 +1,7 @@
 "use strict";
 
 /* ==========================================
-   ROOMKHOJO PREMIUM+ AUTH CONFIGURATION
+   AponNest PREMIUM+ AUTH CONFIGURATION
 
    Tenant Login
    Property Owner Login
@@ -44,7 +44,7 @@ window.ROOMKHOJO_AUTH_CONFIG = Object.freeze({
 
 
     /* ======================================
-       ROOMKHOJO GITHUB PAGES WEBSITE
+       AponNest GITHUB PAGES WEBSITE
     ====================================== */
 
     origin:
@@ -128,5 +128,5 @@ window.ROOMKHOJO_AUTH_CONFIG = Object.freeze({
 
 
 /* ==========================================
-   END OF ROOMKHOJO AUTH CONFIGURATION
+   END OF AponNest AUTH CONFIGURATION
 ========================================== */

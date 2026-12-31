@@ -1,0 +1,3962 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color"
+          content="#071c2c">
+
+    <meta name="robots"
+          content="noindex, nofollow">
+
+    <title>
+        AponNest Premium+ | Admin Control Centre
+    </title>
+
+    <link rel="stylesheet"
+          href="admin-dashboard.css">
+
+    <script defer
+            src="admin-dashboard.js">
+    </script>
+
+</head>
+
+<body data-dashboard="admin">
+
+    <div class="admin-app" id="adminApp">
+
+        <!-- ADMIN SIDEBAR START -->
+
+        <aside class="admin-sidebar"
+               id="adminSidebar">
+
+            <a class="admin-brand brand"
+               href="admin-dashboard.html">
+
+                <div class="brand-logo">AN</div>
+
+                <div class="brand-text">
+
+                    <h2>AponNest</h2>
+
+                    <p>Admin Control Centre</p>
+
+                </div>
+
+            </a>
+
+            <div class="premium-badge">
+                PREMIUM+ ADMIN
+            </div>
+            <!-- ADMIN NAVIGATION -->
+
+<nav class="admin-nav sidebar-nav" aria-label="Admin navigation">
+
+    <div class="nav-heading">
+        MAIN WORKSPACE
+    </div>
+
+    <button type="button"
+            class="nav-item active"
+            data-section="overview">
+        <span class="nav-icon">📊</span>
+        <span>Overview</span>
+    </button>
+
+    <button type="button"
+            class="nav-item"
+            data-section="owners">
+        <span class="nav-icon">👤</span>
+        <span>Owner Management</span>
+    </button>
+
+    <button type="button"
+            class="nav-item"
+            data-section="tenants">
+        <span class="nav-icon">👥</span>
+        <span>Tenant Management</span>
+    </button>
+
+    <button type="button"
+            class="nav-item"
+            data-section="properties">
+        <span class="nav-icon">🏢</span>
+        <span>Property Management</span>
+    </button>
+
+    <button type="button"
+            class="nav-item"
+            data-section="bookings">
+        <span class="nav-icon">📅</span>
+        <span>Booking Management</span>
+    </button>
+
+    <button type="button"
+            class="nav-item"
+            data-section="verification">
+        <span class="nav-icon">🛡️</span>
+        <span>Document Verification</span>
+    </button>
+    <!-- OPERATIONS MANAGEMENT -->
+
+<div class="nav-heading">
+    OPERATIONS
+</div>
+
+<button type="button"
+        class="nav-item"
+        data-section="payments">
+    <span class="nav-icon">💳</span>
+    <span>Payment Management</span>
+</button>
+
+<button type="button"
+        class="nav-item"
+        data-section="employees">
+    <span class="nav-icon">👨‍💼</span>
+    <span>Employee Management</span>
+</button>
+
+<button type="button"
+        class="nav-item"
+        data-section="complaints">
+    <span class="nav-icon">🎧</span>
+    <span>Complaints & Support</span>
+</button>
+
+<button type="button"
+        class="nav-item"
+        data-section="security">
+    <span class="nav-icon">🔐</span>
+    <span>Security Centre</span>
+</button>
+
+<button type="button"
+        class="nav-item"
+        data-section="reports">
+    <span class="nav-icon">📈</span>
+    <span>Reports & Analytics</span>
+</button>
+
+<button type="button"
+        class="nav-item"
+        data-section="notifications">
+    <span class="nav-icon">🔔</span>
+    <span>Notifications</span>
+</button>
+
+<button type="button"
+        class="nav-item"
+        data-section="settings">
+    <span class="nav-icon">⚙️</span>
+    <span>Platform Settings</span>
+</button>
+
+</nav>
+
+<!-- ADMIN NAVIGATION END -->
+  <!-- ADMIN SIDEBAR FOOTER -->
+
+<div class="admin-sidebar-footer sidebar-footer">
+
+    <div class="system-status">
+
+        <span class="status-dot"></span>
+
+        <div class="status-info">
+            <strong>System Status</strong>
+            <small id="systemStatus">
+                Not connected
+            </small>
+        </div>
+
+    </div>
+
+    <div class="admin-profile">
+
+        <div class="admin-avatar profile-avatar"
+             id="adminAvatar">
+            AD
+        </div>
+
+        <div class="admin-profile-info profile-info">
+
+            <strong id="adminName">
+                Administrator
+            </strong>
+
+            <small id="adminRole">
+                Demo Mode
+            </small>
+
+        </div>
+
+    </div>
+
+    <button type="button"
+            class="admin-logout logout-btn"
+            id="adminLogout">
+
+        <span>🚪</span>
+        <span>Exit demo</span>
+
+    </button>
+
+    <div class="sidebar-version">
+        AponNest Premium+ v1.0
+    </div>
+
+</div>
+
+</aside>
+
+<!-- ADMIN SIDEBAR END -->
+ <!-- ADMIN MAIN WORKSPACE -->
+
+<main class="admin-main" id="adminMain">
+
+    <!-- ADMIN HEADER START -->
+
+    <header class="admin-header">
+
+        <div class="header-left">
+
+            <button type="button"
+                    class="mobile-menu-btn"
+                    id="mobileMenuBtn"
+                    aria-label="Open navigation"
+                    aria-controls="adminSidebar"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <div class="header-title">
+
+                <h1 id="pageTitle">
+                    Overview
+                </h1>
+
+                <p id="pageSubtitle">
+                    AponNest Administration
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="header-right">
+
+            <div class="admin-search global-search">
+
+                <span aria-hidden="true">🔍</span>
+
+                <input type="search"
+                       id="globalSearch"
+                       aria-label="Search dashboard sections"
+                       placeholder="Search sections...">
+
+            </div>
+
+            <button type="button"
+                    class="header-btn"
+                    id="refreshDashboard"
+                    aria-label="Refresh dashboard">
+                ↻
+            </button>
+<!-- DARK AND LIGHT MODE BUTTON -->
+
+<button
+    type="button"
+    id="themeToggle"
+    class="theme-toggle"
+    title="Switch theme"
+    aria-label="Switch theme">
+
+    ◐
+
+</button>
+            <button type="button"
+                    class="header-btn notification-btn"
+                    id="notificationBtn"
+                    aria-label="Notifications">
+
+                🔔
+
+                <span class="notification-count"
+                      id="notificationCount">
+                    0
+                </span>
+
+            </button>
+
+            <button type="button"
+                    class="header-profile"
+                    id="headerProfile" disabled title="Unavailable in demo mode"
+                    aria-label="Administrator profile">
+                AD
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- ADMIN HEADER END -->
+  <!-- ADMIN DASHBOARD CONTENT -->
+
+<div class="admin-content">
+
+    <!-- OVERVIEW SECTION -->
+
+    <section class="dashboard-section active"
+             id="overview">
+
+        <div class="welcome-banner">
+
+            <div class="welcome-content">
+
+                <span class="welcome-label">
+                    AponNest CONTROL CENTRE
+                </span>
+
+                <h2>
+                    
+                    <span id="welcomeAdmin">Admin</span>
+                </h2>
+
+                <p>
+                    Manage your marketplace, monitor
+                    operations and grow AponNest
+                    from one powerful workspace.
+                </p>
+
+                <div class="live-date"
+                     id="currentDate">
+                    Date loading...
+                </div>
+
+            </div>
+
+            <div class="welcome-status">
+
+                <span class="status-dot"></span>
+
+                <span id="platformStatus">
+                    Demo Mode
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- QUICK ACTIONS -->
+
+        <div class="quick-actions">
+
+            <button type="button"
+                    class="quick-action"
+                    data-action="add-owner">
+                <span>➕</span>
+                Add Owner
+            </button>
+
+            <button type="button"
+                    class="quick-action"
+                    data-action="add-property">
+                <span>🏢</span>
+                Add Property
+            </button>
+
+            <button type="button"
+                    class="quick-action"
+                    data-action="review-documents">
+                <span>🛡️</span>
+                Review Documents
+            </button>
+
+            <button type="button"
+                    class="quick-action"
+                    data-action="view-reports">
+                <span>📊</span>
+                View Reports
+            </button>
+
+        </div>
+        <!-- BUSINESS STATISTICS -->
+
+<div class="section-heading">
+
+    <h2>Business Overview</h2>
+
+    <span>Platform statistics</span>
+
+</div>
+
+<div class="stats-grid">
+
+    <article class="stat-card">
+
+        <div class="stat-icon">👤</div>
+
+        <span>Total Owners</span>
+
+        <h3 id="totalOwners">0</h3>
+
+        <small>Registered property owners</small>
+
+    </article>
+
+    <article class="stat-card">
+
+        <div class="stat-icon">👥</div>
+
+        <span>Total Tenants</span>
+
+        <h3 id="totalTenants">0</h3>
+
+        <small>Registered tenant accounts</small>
+
+    </article>
+
+    <article class="stat-card">
+
+        <div class="stat-icon">🏢</div>
+
+        <span>Total Properties</span>
+
+        <h3 id="totalProperties">0</h3>
+
+        <small>Registered properties</small>
+
+    </article>
+
+    <article class="stat-card">
+
+        <div class="stat-icon">🚪</div>
+
+        <span>Available Rooms</span>
+
+        <h3 id="availableRooms">0</h3>
+
+        <small>Rooms available for rent</small>
+
+    </article>
+
+    <article class="stat-card">
+
+        <div class="stat-icon">📅</div>
+
+        <span>Total Bookings</span>
+
+        <h3 id="totalBookings">0</h3>
+
+        <small>Confirmed bookings</small>
+
+    </article>
+
+    <article class="stat-card">
+
+        <div class="stat-icon">💰</div>
+
+        <span>Platform Revenue</span>
+
+        <h3 id="totalRevenue">₹0</h3>
+
+        <small>Total AponNest earnings</small>
+
+    </article>
+
+</div>
+
+<!-- BUSINESS STATISTICS END -->
+ <!-- PRIORITY MANAGEMENT START -->
+
+<div class="section-heading">
+
+    <h2>Requires Attention</h2>
+
+    <span>Priority management</span>
+
+</div>
+
+<div class="priority-grid">
+
+    <article class="priority-card warning">
+
+        <div class="priority-icon">⏳</div>
+
+        <h3>Pending Approvals</h3>
+
+        <strong id="pendingApprovals">--</strong>
+
+        <p>Properties awaiting approval</p>
+
+        <button type="button"
+                data-target="properties">
+            Review Properties
+        </button>
+
+    </article>
+
+    <article class="priority-card info">
+
+        <div class="priority-icon">🛡️</div>
+
+        <h3>Document Verification</h3>
+
+        <strong id="pendingDocuments">--</strong>
+
+        <p>Documents awaiting verification</p>
+
+        <button type="button"
+                data-target="verification">
+            Review Documents
+        </button>
+
+    </article>
+
+    <article class="priority-card danger">
+
+        <div class="priority-icon">🎧</div>
+
+        <h3>Active Complaints</h3>
+
+        <strong id="activeComplaints">--</strong>
+
+        <p>Unresolved customer complaints</p>
+
+        <button type="button"
+                data-target="complaints">
+            Resolve Complaints
+        </button>
+
+    </article>
+
+    <article class="priority-card security">
+
+        <div class="priority-icon">🔐</div>
+
+        <h3>Security Alerts</h3>
+
+        <strong id="securityAlerts">--</strong>
+
+        <p>Security events requiring review</p>
+
+        <button type="button"
+                data-target="security">
+            Open Security Centre
+        </button>
+
+    </article>
+
+</div>
+
+<!-- PRIORITY MANAGEMENT END -->
+ <!-- BUSINESS ANALYTICS START -->
+
+<div class="section-heading">
+
+    <h2>Business Analytics</h2>
+
+    <select id="analyticsPeriod"
+            aria-label="Analytics period">
+
+        <option value="7days">Last 7 Days</option>
+
+        <option value="30days" selected>
+            Last 30 Days
+        </option>
+
+        <option value="90days">Last 90 Days</option>
+
+        <option value="1year">Last 12 Months</option>
+
+        <option value="all">All Time</option>
+    </select>
+
+</div>
+
+<div class="analytics-grid">
+
+    <article class="analytics-card">
+
+        <div class="analytics-header">
+
+            <h3>Revenue Overview</h3>
+
+            <span class="analytics-badge">
+                Revenue
+            </span>
+
+        </div>
+
+        <h2 id="periodRevenue">₹--</h2>
+
+        <p>Platform earnings during selected period</p>
+
+        <div class="chart-container"
+             id="revenueChart">
+
+            <div class="chart-placeholder">
+                Revenue data not connected
+            </div>
+
+        </div>
+
+    </article>
+
+    <article class="analytics-card">
+
+        <div class="analytics-header">
+
+            <h3>Business Growth</h3>
+
+            <span class="analytics-badge">
+                Growth
+            </span>
+
+        </div>
+
+        <h2 id="growthRate">--%</h2>
+
+        <p>Growth in registered users</p>
+
+        <div class="chart-container"
+             id="growthChart">
+
+            <div class="chart-placeholder">
+                Growth data not connected
+            </div>
+
+        </div>
+
+    </article>
+
+    <article class="analytics-card">
+
+        <div class="analytics-header">
+
+            <h3>Booking Performance</h3>
+
+            <span class="analytics-badge">
+                Bookings
+            </span>
+
+        </div>
+
+        <h2 id="bookingRate">--%</h2>
+
+        <p>Booking confirmation rate</p>
+
+        <div class="chart-container"
+             id="bookingChart">
+
+            <div class="chart-placeholder">
+                Booking data not connected
+            </div>
+
+        </div>
+
+    </article>
+
+</div>
+
+<!-- BUSINESS ANALYTICS END -->
+ <!-- RECENT ACTIVITIES START -->
+
+<div class="section-heading">
+
+    <h2>Recent Activities</h2>
+
+    <button type="button"
+            class="text-btn"
+            data-target="reports">
+        View All
+    </button>
+
+</div>
+
+<div class="activity-grid">
+
+    <article class="activity-card">
+
+        <div class="activity-header">
+
+            <h3>Platform Activity</h3>
+
+            <span class="activity-badge">
+                Recent
+            </span>
+
+        </div>
+
+        <div class="activity-list"
+             id="recentActivities">
+
+            <div class="empty-state">
+                Activity data not connected
+            </div>
+
+        </div>
+
+    </article>
+
+    <article class="activity-card">
+
+        <div class="activity-header">
+
+            <h3>Latest Registrations</h3>
+
+            <span class="activity-badge">
+                New Users
+            </span>
+
+        </div>
+
+        <div class="activity-list"
+             id="latestRegistrations">
+
+            <div class="empty-state">
+                Registration data not connected
+            </div>
+
+        </div>
+
+    </article>
+
+    <article class="activity-card">
+
+        <div class="activity-header">
+
+            <h3>Administrator Audit Logs</h3>
+
+            <button type="button"
+                    class="text-btn"
+                    data-target="security">
+                View Logs
+            </button>
+
+        </div>
+
+        <div class="activity-list"
+             id="recentAuditLogs">
+
+            <div class="empty-state">
+                Audit logs not connected
+            </div>
+
+        </div>
+
+    </article>
+
+</div>
+
+<!-- RECENT ACTIVITIES END -->
+
+</section>
+
+<!-- OVERVIEW SECTION END -->    
+<!-- OWNER MANAGEMENT START -->
+
+<section class="dashboard-section"
+         id="owners" hidden>
+
+    <div class="section-heading">
+
+        <div>
+            <h2>Owner Management</h2>
+            <p>Manage registered property owners</p>
+        </div>
+
+        <button type="button"
+                class="primary-btn"
+                id="addOwnerBtn" disabled title="Unavailable in demo mode">
+            + Add New Owner
+        </button>
+
+    </div>
+
+    <!-- OWNER SUMMARY -->
+
+    <div class="summary-grid">
+
+        <div class="summary-card">
+            <span>Total Owners</span>
+            <h3 id="ownerTotalCount">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Verified Owners</span>
+            <h3 id="verifiedOwnerCount">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Pending Verification</span>
+            <h3 id="pendingOwnerCount">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Suspended Owners</span>
+            <h3 id="suspendedOwnerCount">--</h3>
+        </div>
+
+    </div>
+
+    <!-- OWNER SEARCH AND FILTERS -->
+
+    <div class="filter-bar">
+
+        <input type="search"
+               id="ownerSearch"
+               aria-label="Search owners"
+               placeholder="Search name, phone or owner ID">
+
+        <select id="ownerStatusFilter"
+                aria-label="Owner status">
+
+            <option value="all">All Status</option>
+
+            <option value="verified">Verified</option>
+
+            <option value="pending">Pending</option>
+
+            <option value="rejected">Rejected</option>
+
+            <option value="suspended">Suspended</option>
+
+        </select>
+
+        <select id="ownerDistrictFilter"
+                aria-label="Filter by district">
+
+            <option value="all">All Districts</option>
+
+        </select>
+
+        <button type="button"
+                class="secondary-btn"
+                id="refreshOwners">
+            Refresh
+        </button>
+
+    </div>
+
+<!-- OWNER FILTERS END -->
+<!-- OWNER RECORDS START -->
+
+<div class="table-card">
+
+    <div class="table-header">
+
+        <h3>Registered Owners</h3>
+
+        <button type="button"
+                class="secondary-btn"
+                id="exportOwners" disabled>
+            Export Records
+        </button>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="admin-table">
+
+            <thead>
+
+                <tr>
+                    <th>Owner ID</th>
+                    <th>Full Name</th>
+                    <th>Phone Number</th>
+                    <th>District</th>
+                    <th>Properties</th>
+                    <th>Verification</th>
+                    <th>Account Status</th>
+                    <th>Registered Date</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="ownerTableBody">
+
+                <tr>
+                    <td colspan="9"
+                        class="empty-state">
+                        Owner data not connected
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- OWNER PAGINATION -->
+
+    <div class="table-pagination">
+
+        <span id="ownerRecordCount">
+            Records not loaded
+        </span>
+
+        <div class="pagination-controls">
+
+            <button type="button"
+                    id="ownerPrevPage" disabled>
+                Previous
+            </button>
+
+            <span id="ownerPageNumber">
+                Page 1
+            </span>
+
+            <button type="button"
+                    id="ownerNextPage" disabled>
+                Next
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- OWNER RECORDS END -->
+
+</section>
+
+<!-- OWNER MANAGEMENT END -->
+  <!-- TENANT MANAGEMENT START -->
+
+<section class="dashboard-section"
+         id="tenants" hidden>
+
+    <div class="section-heading">
+
+        <div>
+            <h2>Tenant Management</h2>
+            <p>Manage registered tenant accounts</p>
+        </div>
+
+        <button type="button"
+                class="primary-btn"
+                id="addTenantBtn" disabled title="Unavailable in demo mode">
+            + Add New Tenant
+        </button>
+
+    </div>
+
+    <!-- TENANT SUMMARY -->
+
+    <div class="summary-grid">
+
+        <div class="summary-card">
+            <span>Total Tenants</span>
+            <h3 id="tenantTotalCount">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Verified Tenants</span>
+            <h3 id="verifiedTenantCount">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Active Tenancies</span>
+            <h3 id="activeTenancyCount">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Pending Verification</span>
+            <h3 id="pendingTenantCount">--</h3>
+        </div>
+
+    </div>
+
+    <!-- TENANT SEARCH AND FILTERS -->
+
+    <div class="filter-bar">
+
+        <input type="search"
+               id="tenantSearch"
+               aria-label="Search tenants"
+               placeholder="Search name, phone or tenant ID">
+
+        <select id="tenantStatusFilter"
+                aria-label="Tenant account status">
+
+            <option value="all">All Accounts</option>
+
+            <option value="active">Active</option>
+
+            <option value="inactive">Inactive</option>
+
+            <option value="suspended">Suspended</option>
+
+        </select>
+
+        <select id="tenantVerificationFilter"
+                aria-label="Tenant verification">
+
+            <option value="all">All Verification</option>
+
+            <option value="verified">Verified</option>
+
+            <option value="pending">Pending</option>
+
+            <option value="rejected">Rejected</option>
+
+            <option value="not_submitted">
+                Not Submitted
+            </option>
+
+        </select>
+
+        <button type="button"
+                class="secondary-btn"
+                id="refreshTenants">
+            Refresh
+        </button>
+
+    </div>
+
+<!-- TENANT FILTERS END -->
+  <!-- TENANT RECORDS START -->
+
+<div class="table-card">
+
+    <div class="table-header">
+
+        <h3>Registered Tenants</h3>
+
+        <button type="button"
+                class="secondary-btn"
+                id="exportTenants" disabled>
+            Export Records
+        </button>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="admin-table">
+
+            <thead>
+
+                <tr>
+                    <th>Tenant ID</th>
+                    <th>Full Name</th>
+                    <th>Phone Number</th>
+                    <th>Property</th>
+                    <th>Room Number</th>
+                    <th>Tenancy Status</th>
+                    <th>Verification</th>
+                    <th>Account Status</th>
+                    <th>Registered Date</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="tenantTableBody">
+
+                <tr>
+                    <td colspan="10"
+                        class="empty-state">
+                        Tenant data not connected
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- TENANT PAGINATION -->
+
+    <div class="table-pagination">
+
+        <span id="tenantRecordCount">
+            Records not loaded
+        </span>
+
+        <div class="pagination-controls">
+
+            <button type="button"
+                    id="tenantPrevPage" disabled>
+                Previous
+            </button>
+
+            <span id="tenantPageNumber">
+                Page 1
+            </span>
+
+            <button type="button"
+                    id="tenantNextPage" disabled>
+                Next
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- TENANT RECORDS END -->
+
+</section>
+
+<!-- TENANT MANAGEMENT END -->
+  <!-- PROPERTY MANAGEMENT START -->
+
+<section class="dashboard-section"
+         id="properties" hidden>
+
+    <div class="section-heading">
+
+        <div>
+            <h2>Property Management</h2>
+            <p>Manage properties and room listings</p>
+        </div>
+
+        <button type="button"
+                class="primary-btn"
+                id="addPropertyBtn" disabled title="Unavailable in demo mode">
+            + Add New Property
+        </button>
+
+    </div>
+
+    <!-- PROPERTY SUMMARY -->
+
+    <div class="summary-grid">
+
+        <div class="summary-card">
+            <span>Total Properties</span>
+            <h3 id="propertyTotalCount">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Verified Properties</span>
+            <h3 id="verifiedPropertyCount">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Pending Approvals</span>
+            <h3 id="pendingPropertyCount">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Available Rooms</span>
+            <h3 id="propertyAvailableRooms">--</h3>
+        </div>
+
+    </div>
+
+    <!-- PROPERTY SEARCH AND FILTERS -->
+
+    <div class="filter-bar">
+
+        <input type="search"
+               id="propertySearch"
+               aria-label="Search properties"
+               placeholder="Search property, owner or ID">
+
+        <select id="propertyDistrictFilter"
+                aria-label="Property district">
+
+            <option value="all">All Districts</option>
+
+        </select>
+
+        <select id="propertyTypeFilter"
+                aria-label="Property type">
+
+            <option value="all">All Types</option>
+
+            <option value="room">Room</option>
+
+            <option value="pg">PG</option>
+
+            <option value="flat">Flat</option>
+
+            <option value="independent_house">
+                Independent House
+            </option>
+
+        </select>
+
+        <select id="propertyStatusFilter"
+                aria-label="Property status">
+
+            <option value="all">All Status</option>
+
+            <option value="pending">Pending</option>
+
+            <option value="verified">Verified</option>
+
+            <option value="rejected">Rejected</option>
+
+            <option value="inactive">Inactive</option>
+
+        </select>
+
+        <button type="button"
+                class="secondary-btn"
+                id="refreshProperties">
+            Refresh
+        </button>
+
+    </div>
+
+<!-- PROPERTY FILTERS END -->
+ <!-- PROPERTY RECORDS START -->
+
+<div class="table-card">
+
+    <div class="table-header">
+
+        <h3>Registered Properties</h3>
+
+        <button type="button"
+                class="secondary-btn"
+                id="exportProperties" disabled>
+            Export Records
+        </button>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="admin-table">
+
+            <thead>
+
+                <tr>
+                    <th>Property ID</th>
+                    <th>Property Name</th>
+                    <th>Owner ID</th>
+                    <th>Location</th>
+                    <th>Property Type</th>
+                    <th>Total Floors</th>
+                    <th>Total Rooms</th>
+                    <th>Available Rooms</th>
+                    <th>Occupied Rooms</th>
+                    <th>Approval Status</th>
+                    <th>Registered Date</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="propertyTableBody">
+
+                <tr>
+                    <td colspan="12"
+                        class="empty-state">
+                        Property data not connected
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- PROPERTY PAGINATION -->
+
+    <div class="table-pagination">
+
+        <span id="propertyRecordCount">
+            Records not loaded
+        </span>
+
+        <div class="pagination-controls">
+
+            <button type="button"
+                    id="propertyPrevPage" disabled>
+                Previous
+            </button>
+
+            <span id="propertyPageNumber">
+                Page 1
+            </span>
+
+            <button type="button"
+                    id="propertyNextPage" disabled>
+                Next
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- PROPERTY RECORDS END -->
+
+</section>
+
+<!-- PROPERTY MANAGEMENT END -->  
+<!-- BOOKING MANAGEMENT START -->
+
+<section class="dashboard-section"
+         id="bookings" hidden>
+
+    <div class="section-heading">
+
+        <div>
+            <h2>Booking Management</h2>
+            <p>Manage enquiries and rental bookings</p>
+        </div>
+
+        <button type="button"
+                class="primary-btn"
+                id="addBookingBtn" disabled title="Unavailable in demo mode">
+            + Record Offline Booking
+        </button>
+
+    </div>
+
+    <!-- BOOKING SUMMARY -->
+
+    <div class="summary-grid">
+
+        <div class="summary-card">
+            <span>Total Bookings</span>
+            <h3 id="bookingTotalCount">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Pending Requests</span>
+            <h3 id="pendingBookingCount">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Confirmed Bookings</span>
+            <h3 id="confirmedBookingCount">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Cancelled Bookings</span>
+            <h3 id="cancelledBookingCount">--</h3>
+        </div>
+
+    </div>
+
+    <!-- BOOKING SEARCH AND FILTERS -->
+
+    <div class="filter-bar">
+
+        <input type="search"
+               id="bookingSearch"
+               aria-label="Search bookings"
+               placeholder="Search booking, tenant or property">
+
+        <select id="bookingStatusFilter"
+                aria-label="Booking status">
+
+            <option value="all">All Status</option>
+
+            <option value="pending">Pending</option>
+
+            <option value="confirmed">Confirmed</option>
+
+            <option value="cancelled">Cancelled</option>
+
+            <option value="rejected">Rejected</option>
+
+        </select>
+
+        <select id="bookingSourceFilter"
+                aria-label="Booking source">
+
+            <option value="all">All Sources</option>
+
+            <option value="online">Online Enquiry</option>
+
+            <option value="offline">Offline Booking</option>
+
+        </select>
+
+        <select id="bookingPaymentFilter"
+                aria-label="Service fee status">
+
+            <option value="all">All Payments</option>
+
+            <option value="paid">Paid</option>
+
+            <option value="unpaid">Unpaid</option>
+
+            <option value="refunded">Refunded</option>
+
+            <option value="not_required">Not Required</option>
+
+        </select>
+
+        <button type="button"
+                class="secondary-btn"
+                id="refreshBookings">
+            Refresh
+        </button>
+
+    </div>
+
+<!-- BOOKING FILTERS END -->
+  <!-- BOOKING RECORDS START -->
+
+<div class="table-card">
+
+    <div class="table-header">
+
+        <h3>Booking Records</h3>
+
+        <button type="button"
+                class="secondary-btn"
+                id="exportBookings" disabled>
+            Export Records
+        </button>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="admin-table">
+
+            <thead>
+
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Tenant ID</th>
+                    <th>Owner ID</th>
+                    <th>Property</th>
+                    <th>Room Number</th>
+                    <th>Monthly Rent</th>
+                    <th>Service Fee</th>
+                    <th>Payment Status</th>
+                    <th>Booking Source</th>
+                    <th>Booking Status</th>
+                    <th>Document Verification</th>
+                    <th>Booking Date</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="bookingTableBody">
+
+                <tr>
+                    <td colspan="13"
+                        class="empty-state">
+                        Booking data not connected
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- BOOKING PAGINATION -->
+
+    <div class="table-pagination">
+
+        <span id="bookingRecordCount">
+            Records not loaded
+        </span>
+
+        <div class="pagination-controls">
+
+            <button type="button"
+                    id="bookingPrevPage" disabled>
+                Previous
+            </button>
+
+            <span id="bookingPageNumber">
+                Page 1
+            </span>
+
+            <button type="button"
+                    id="bookingNextPage" disabled>
+                Next
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- BOOKING RECORDS END -->
+
+</section>
+
+<!-- BOOKING MANAGEMENT END -->
+  <!-- DOCUMENT VERIFICATION START -->
+
+<section class="dashboard-section"
+         id="verification" hidden>
+
+    <div class="section-heading">
+
+        <div>
+            <h2>Document Verification Centre</h2>
+            <p>Secure identity and document review</p>
+        </div>
+
+        <button type="button"
+                class="secondary-btn"
+                id="refreshVerification">
+            Refresh
+        </button>
+
+    </div>
+
+    <!-- VERIFICATION SUMMARY -->
+
+    <div class="summary-grid">
+
+        <div class="summary-card">
+            <span>Total Submissions</span>
+            <h3 id="totalDocuments">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Pending Review</span>
+            <h3 id="pendingDocumentCount">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Verified Documents</span>
+            <h3 id="verifiedDocumentCount">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Rejected Documents</span>
+            <h3 id="rejectedDocumentCount">--</h3>
+        </div>
+
+    </div>
+
+    <!-- DOCUMENT PRIVACY NOTICE -->
+
+    <div class="security-notice">
+
+        <strong>🔒 Confidential Information</strong>
+
+        <p>
+            Identity documents are confidential.
+            Only authorized verification staff
+            may access these records.
+        </p>
+
+    </div>
+
+    <!-- VERIFICATION FILTERS -->
+
+    <div class="filter-bar">
+
+        <input type="search"
+               id="verificationSearch"
+               aria-label="Search verification records"
+               placeholder="Search user or request ID">
+
+        <select id="verificationUserType"
+                aria-label="User type">
+
+            <option value="all">All Users</option>
+
+            <option value="owner">Owner</option>
+
+            <option value="tenant">Tenant</option>
+
+        </select>
+
+        <select id="verificationStatusFilter"
+                aria-label="Verification status">
+
+            <option value="all">All Status</option>
+
+            <option value="pending">Pending</option>
+
+            <option value="under_review">
+                Under Review
+            </option>
+
+            <option value="verified">Verified</option>
+
+            <option value="rejected">Rejected</option>
+
+            <option value="resubmit">
+                Resubmission Required
+            </option>
+
+        </select>
+
+    </div>
+
+<!-- VERIFICATION FILTERS END -->
+  <!-- VERIFICATION RECORDS START -->
+
+<div class="table-card">
+
+    <div class="table-header">
+
+        <h3>Document Verification Records</h3>
+
+        <span class="secure-badge">
+            🔒 Restricted Access
+        </span>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="admin-table">
+
+            <thead>
+
+                <tr>
+                    <th>Verification ID</th>
+                    <th>User ID</th>
+                    <th>User Name</th>
+                    <th>User Type</th>
+                    <th>Document Type</th>
+                    <th>Submission Date</th>
+                    <th>Verification Status</th>
+                    <th>Assigned Reviewer</th>
+                    <th>Reviewed Date</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="verificationTableBody">
+
+                <tr>
+                    <td colspan="10"
+                        class="empty-state">
+                        Verification data not connected
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- VERIFICATION PAGINATION -->
+
+    <div class="table-pagination">
+
+        <span id="verificationRecordCount">
+            Records not loaded
+        </span>
+
+        <div class="pagination-controls">
+
+            <button type="button"
+                    id="verificationPrevPage" disabled>
+                Previous
+            </button>
+
+            <span id="verificationPageNumber">
+                Page 1
+            </span>
+
+            <button type="button"
+                    id="verificationNextPage" disabled>
+                Next
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- VERIFICATION RECORDS END -->
+
+</section>
+
+<!-- DOCUMENT VERIFICATION END -->
+  <!-- PAYMENT MANAGEMENT START -->
+
+<section class="dashboard-section"
+         id="payments" hidden>
+
+    <div class="section-heading">
+
+        <div>
+            <h2>Payment Management</h2>
+            <p>Monitor transactions and settlements</p>
+        </div>
+
+        <button type="button"
+                class="secondary-btn"
+                id="refreshPayments">
+            Refresh
+        </button>
+
+    </div>
+
+    <!-- PAYMENT SUMMARY -->
+
+    <div class="summary-grid">
+
+        <div class="summary-card">
+            <span>Total Rent Collected</span>
+            <h3 id="totalRentCollected">₹--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Service Fee Revenue</span>
+            <h3 id="serviceFeeRevenue">₹--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Platform Commission</span>
+            <h3 id="platformCommission">₹--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Owner Settlements</span>
+            <h3 id="ownerSettlements">₹--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Pending Settlements</span>
+            <h3 id="pendingSettlements">₹--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Total Refunds</span>
+            <h3 id="totalRefunds">₹--</h3>
+        </div>
+
+    </div>
+
+    <!-- PAYMENT GATEWAY STATUS -->
+
+    <div class="security-notice">
+
+        <strong>💳 Payment Gateway Status</strong>
+
+        <p id="paymentGatewayStatus">
+            Payment gateway not connected
+        </p>
+
+    </div>
+
+    <!-- PAYMENT SEARCH AND FILTERS -->
+
+    <div class="filter-bar">
+
+        <input type="search"
+               id="paymentSearch"
+               aria-label="Search transactions"
+               placeholder="Search transaction or user ID">
+
+        <select id="paymentTypeFilter"
+                aria-label="Payment type">
+
+            <option value="all">All Payments</option>
+
+            <option value="rent">Monthly Rent</option>
+
+            <option value="service_fee">
+                Service Fee
+            </option>
+
+            <option value="subscription">
+                Subscription
+            </option>
+
+            <option value="security_deposit">
+                Security Deposit
+            </option>
+
+        </select>
+
+        <select id="paymentStatusFilter"
+                aria-label="Payment status">
+
+            <option value="all">All Status</option>
+
+            <option value="pending">Pending</option>
+
+            <option value="successful">Successful</option>
+
+            <option value="failed">Failed</option>
+
+            <option value="refunded">Refunded</option>
+
+            <option value="partial_refund">
+                Partial Refund
+            </option>
+
+        </select>
+
+        <select id="paymentMethodFilter"
+                aria-label="Payment method">
+
+            <option value="all">All Methods</option>
+
+            <option value="upi">UPI</option>
+
+            <option value="card">Card</option>
+
+            <option value="net_banking">
+                Net Banking
+            </option>
+
+            <option value="cash">Cash</option>
+
+        </select>
+
+    </div>
+
+<!-- PAYMENT FILTERS END -->
+  <!-- PAYMENT RECORDS START -->
+
+<div class="table-card">
+
+    <div class="table-header">
+
+        <h3>Transaction Records</h3>
+
+        <button type="button"
+                class="secondary-btn"
+                id="exportPayments" disabled>
+            Export Transactions
+        </button>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="admin-table">
+
+            <thead>
+
+                <tr>
+                    <th>Transaction ID</th>
+                    <th>Tenant ID</th>
+                    <th>Owner ID</th>
+                    <th>Payment Type</th>
+                    <th>Total Amount</th>
+                    <th>Gateway Charges</th>
+                    <th>Platform Commission</th>
+                    <th>Net Owner Settlement</th>
+                    <th>Payment Method</th>
+                    <th>Payment Status</th>
+                    <th>Settlement Status</th>
+                    <th>Transaction Date</th>
+                    <th>Receipt</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="paymentTableBody">
+
+                <tr>
+                    <td colspan="14"
+                        class="empty-state">
+                        Payment data not connected
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- PAYMENT PAGINATION -->
+
+    <div class="table-pagination">
+
+        <span id="paymentRecordCount">
+            Records not loaded
+        </span>
+
+        <div class="pagination-controls">
+
+            <button type="button"
+                    id="paymentPrevPage" disabled>
+                Previous
+            </button>
+
+            <span id="paymentPageNumber">
+                Page 1
+            </span>
+
+            <button type="button"
+                    id="paymentNextPage" disabled>
+                Next
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- PAYMENT RECORDS END -->
+
+</section>
+
+<!-- PAYMENT MANAGEMENT END -->
+  <!-- EMPLOYEE MANAGEMENT START -->
+
+<section class="dashboard-section"
+         id="employees" hidden>
+
+    <div class="section-heading">
+
+        <div>
+            <h2>Employee Management</h2>
+            <p>Manage staff, departments and permissions</p>
+        </div>
+
+        <button type="button"
+                class="primary-btn"
+                id="addEmployeeBtn" disabled title="Unavailable in demo mode">
+            + Add New Employee
+        </button>
+
+    </div>
+
+    <!-- EMPLOYEE SUMMARY -->
+
+    <div class="summary-grid">
+
+        <div class="summary-card">
+            <span>Total Employees</span>
+            <h3 id="totalEmployees">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Active Employees</span>
+            <h3 id="activeEmployees">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Field Executives</span>
+            <h3 id="fieldExecutives">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Suspended Accounts</span>
+            <h3 id="suspendedEmployees">--</h3>
+        </div>
+
+    </div>
+
+    <!-- EMPLOYEE SECURITY NOTICE -->
+
+    <div class="security-notice">
+
+        <strong>🔐 Role-Based Access Control</strong>
+
+        <p>
+            Employees may access only the records
+            and functions authorized for their roles.
+        </p>
+
+    </div>
+
+    <!-- EMPLOYEE SEARCH AND FILTERS -->
+
+    <div class="filter-bar">
+
+        <input type="search"
+               id="employeeSearch"
+               aria-label="Search employees"
+               placeholder="Search name or employee ID">
+
+        <select id="employeeRoleFilter"
+                aria-label="Employee role">
+
+            <option value="all">All Roles</option>
+
+            <option value="super_admin">
+                Super Admin
+            </option>
+
+            <option value="admin">
+                Administrator
+            </option>
+
+            <option value="manager">
+                Manager
+            </option>
+
+            <option value="field_executive">
+                Field Executive
+            </option>
+
+            <option value="verification_officer">
+                Verification Officer
+            </option>
+
+            <option value="customer_support">
+                Customer Support
+            </option>
+
+            <option value="accounts_officer">
+                Accounts Officer
+            </option>
+
+            <option value="technical_staff">
+                Technical Staff
+            </option>
+
+        </select>
+
+        <select id="employeeStatusFilter"
+                aria-label="Employee status">
+
+            <option value="all">All Status</option>
+
+            <option value="active">Active</option>
+
+            <option value="inactive">Inactive</option>
+
+            <option value="suspended">Suspended</option>
+
+        </select>
+
+        <button type="button"
+                class="secondary-btn"
+                id="refreshEmployees">
+            Refresh
+        </button>
+
+    </div>
+
+<!-- EMPLOYEE FILTERS END -->
+  <!-- EMPLOYEE RECORDS START -->
+
+<div class="table-card">
+
+    <div class="table-header">
+
+        <h3>Registered Employees</h3>
+
+        <button type="button"
+                class="secondary-btn"
+                id="exportEmployees" disabled>
+            Export Records
+        </button>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="admin-table">
+
+            <thead>
+
+                <tr>
+                    <th>Employee ID</th>
+                    <th>Full Name</th>
+                    <th>Phone Number</th>
+                    <th>Department</th>
+                    <th>Assigned Area</th>
+                    <th>Employee Role</th>
+                    <th>Access Level</th>
+                    <th>Account Status</th>
+                    <th>MFA Status</th>
+                    <th>Joining Date</th>
+                    <th>Last Login</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="employeeTableBody">
+
+                <tr>
+                    <td colspan="12"
+                        class="empty-state">
+                        Employee data not connected
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- EMPLOYEE PAGINATION -->
+
+    <div class="table-pagination">
+
+        <span id="employeeRecordCount">
+            Records not loaded
+        </span>
+
+        <div class="pagination-controls">
+
+            <button type="button"
+                    id="employeePrevPage" disabled>
+                Previous
+            </button>
+
+            <span id="employeePageNumber">
+                Page 1
+            </span>
+
+            <button type="button"
+                    id="employeeNextPage" disabled>
+                Next
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- EMPLOYEE RECORDS END -->
+
+</section>
+
+<!-- EMPLOYEE MANAGEMENT END -->
+  <!-- COMPLAINTS MANAGEMENT START -->
+
+<section class="dashboard-section"
+         id="complaints" hidden>
+
+    <div class="section-heading">
+
+        <div>
+            <h2>Complaints & Customer Support</h2>
+            <p>Manage complaints and support tickets</p>
+        </div>
+
+        <button type="button"
+                class="primary-btn"
+                id="createTicketBtn" disabled title="Unavailable in demo mode">
+            + Create Support Ticket
+        </button>
+
+    </div>
+
+    <!-- COMPLAINT SUMMARY -->
+
+    <div class="summary-grid">
+
+        <div class="summary-card">
+            <span>Total Complaints</span>
+            <h3 id="totalComplaints">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Open Tickets</span>
+            <h3 id="openTickets">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Under Investigation</span>
+            <h3 id="investigationTickets">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Resolved Complaints</span>
+            <h3 id="resolvedComplaints">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>High Priority</span>
+            <h3 id="highPriorityTickets">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Suspected Fraud Reports</span>
+            <h3 id="fraudReports">--</h3>
+        </div>
+
+    </div>
+
+    <!-- COMPLAINT SEARCH AND FILTERS -->
+
+    <div class="filter-bar">
+
+        <input type="search"
+               id="complaintSearch"
+               aria-label="Search complaints"
+               placeholder="Search ticket or user ID">
+
+        <select id="complaintTypeFilter"
+                aria-label="Complaint type">
+
+            <option value="all">All Categories</option>
+
+            <option value="fake_listing">
+                Fake Property Listing
+            </option>
+
+            <option value="payment">
+                Payment Issue
+            </option>
+
+            <option value="owner_dispute">
+                Owner Dispute
+            </option>
+
+            <option value="tenant_dispute">
+                Tenant Dispute
+            </option>
+
+            <option value="fraud">
+                Suspected Fraud
+            </option>
+
+            <option value="safety">
+                Safety Concern
+            </option>
+
+            <option value="technical">
+                Technical Issue
+            </option>
+
+            <option value="other">
+                Other Complaint
+            </option>
+
+        </select>
+
+        <select id="complaintPriorityFilter"
+                aria-label="Complaint priority">
+
+            <option value="all">All Priorities</option>
+
+            <option value="low">Low</option>
+
+            <option value="medium">Medium</option>
+
+            <option value="high">High</option>
+
+            <option value="urgent">Urgent</option>
+
+        </select>
+
+        <select id="complaintStatusFilter"
+                aria-label="Complaint status">
+
+            <option value="all">All Status</option>
+
+            <option value="open">Open</option>
+
+            <option value="in_progress">
+                In Progress
+            </option>
+
+            <option value="investigating">
+                Under Investigation
+            </option>
+
+            <option value="resolved">Resolved</option>
+
+            <option value="closed">Closed</option>
+
+        </select>
+
+        <button type="button"
+                class="secondary-btn"
+                id="refreshComplaints">
+            Refresh
+        </button>
+
+    </div>
+
+<!-- COMPLAINT FILTERS END -->
+  <!-- COMPLAINT RECORDS START -->
+
+<div class="table-card">
+
+    <div class="table-header">
+
+        <h3>Customer Support Tickets</h3>
+
+        <button type="button"
+                class="secondary-btn"
+                id="exportComplaints" disabled>
+            Export Records
+        </button>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="admin-table">
+
+            <thead>
+
+                <tr>
+                    <th>Ticket ID</th>
+                    <th>User ID</th>
+                    <th>Complainant</th>
+                    <th>User Type</th>
+                    <th>Complaint Category</th>
+                    <th>Subject</th>
+                    <th>Priority</th>
+                    <th>Assigned Employee</th>
+                    <th>Evidence</th>
+                    <th>Status</th>
+                    <th>Escalation Status</th>
+                    <th>Submitted Date</th>
+                    <th>Resolved Date</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="complaintTableBody">
+
+                <tr>
+                    <td colspan="14"
+                        class="empty-state">
+                        Complaint data not connected
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- COMPLAINT PAGINATION -->
+
+    <div class="table-pagination">
+
+        <span id="complaintRecordCount">
+            Records not loaded
+        </span>
+
+        <div class="pagination-controls">
+
+            <button type="button"
+                    id="complaintPrevPage" disabled>
+                Previous
+            </button>
+
+            <span id="complaintPageNumber">
+                Page 1
+            </span>
+
+            <button type="button"
+                    id="complaintNextPage" disabled>
+                Next
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- COMPLAINT RECORDS END -->
+
+</section>
+
+<!-- COMPLAINTS MANAGEMENT END -->
+  <!-- SECURITY CENTRE START -->
+
+<section class="dashboard-section"
+         id="security" hidden>
+
+    <div class="section-heading">
+
+        <div>
+            <h2>Security Centre</h2>
+            <p>Monitor platform security and threats</p>
+        </div>
+
+        <button type="button"
+                class="secondary-btn"
+                id="refreshSecurity">
+            Refresh Security
+        </button>
+
+    </div>
+
+    <!-- SECURITY SUMMARY -->
+
+    <div class="summary-grid">
+
+        <div class="summary-card">
+            <span>Failed Login Attempts</span>
+            <h3 id="failedLoginCount">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Suspicious Activities</span>
+            <h3 id="suspiciousActivityCount">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Blocked Accounts</span>
+            <h3 id="blockedAccountCount">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Active Security Alerts</span>
+            <h3 id="activeSecurityAlerts">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Staff MFA Coverage</span>
+            <h3 id="mfaCoverage">--%</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>CAPTCHA Challenges</span>
+            <h3 id="captchaChallengeCount">--</h3>
+        </div>
+
+    </div>
+
+    <!-- SYSTEM PROTECTION STATUS -->
+
+    <div class="section-heading">
+        <h2>System Protection Status</h2>
+    </div>
+
+    <div class="protection-grid">
+
+        <article class="protection-card">
+
+            <h3>🛡️ Cloudflare CAPTCHA</h3>
+
+            <span id="captchaProtectionStatus">
+                Not verified
+            </span>
+
+        </article>
+
+        <article class="protection-card">
+
+            <h3>🔐 Supabase Authentication</h3>
+
+            <span id="authProtectionStatus">
+                Not verified
+            </span>
+
+        </article>
+
+        <article class="protection-card">
+
+            <h3>🗄️ Database RLS Protection</h3>
+
+            <span id="rlsProtectionStatus">
+                Not verified
+            </span>
+
+        </article>
+
+        <article class="protection-card">
+
+            <h3>🔑 Multi-Factor Authentication</h3>
+
+            <span id="mfaProtectionStatus">
+                Not verified
+            </span>
+
+        </article>
+
+        <article class="protection-card">
+
+            <h3>💾 Database Backup</h3>
+
+            <span id="backupProtectionStatus">
+                Not verified
+            </span>
+
+        </article>
+
+        <article class="protection-card">
+
+            <h3>📋 Security Audit Logs</h3>
+
+            <span id="auditProtectionStatus">
+                Not verified
+            </span>
+
+        </article>
+
+    </div>
+
+<!-- SECURITY PROTECTION END -->
+  <!-- SECURITY EVENTS START -->
+
+<div class="section-heading">
+
+    <h2>Security Events & Audit Logs</h2>
+
+    <span class="secure-badge">
+        🔒 Restricted Access
+    </span>
+
+</div>
+
+<div class="filter-bar">
+
+    <input type="search"
+           id="securitySearch"
+           aria-label="Search security events"
+           placeholder="Search event or account ID">
+
+    <select id="securitySeverityFilter"
+            aria-label="Security severity">
+
+        <option value="all">All Severity</option>
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+        <option value="critical">Critical</option>
+
+    </select>
+
+    <select id="securityEventFilter"
+            aria-label="Security event type">
+
+        <option value="all">All Events</option>
+        <option value="failed_login">Failed Login</option>
+        <option value="unauthorized_access">
+            Unauthorized Access
+        </option>
+        <option value="role_change">Role Change</option>
+        <option value="account_blocked">
+            Account Blocked
+        </option>
+        <option value="admin_action">Admin Action</option>
+        <option value="suspicious_activity">
+            Suspicious Activity
+        </option>
+
+    </select>
+
+</div>
+
+<div class="table-card">
+
+    <div class="table-header">
+
+        <h3>Security Event Records</h3>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="admin-table">
+
+            <thead>
+
+                <tr>
+                    <th>Event ID</th>
+                    <th>Event Type</th>
+                    <th>Account ID</th>
+                    <th>User Role</th>
+                    <th>Severity</th>
+                    <th>Description</th>
+                    <th>Event Time</th>
+                    <th>Review Status</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="securityTableBody">
+
+                <tr>
+                    <td colspan="9"
+                        class="empty-state">
+                        Security logs not connected
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="table-pagination">
+
+        <span id="securityRecordCount">
+            Records not loaded
+        </span>
+
+        <div class="pagination-controls">
+
+            <button type="button"
+                    id="securityPrevPage" disabled>
+                Previous
+            </button>
+
+            <span id="securityPageNumber">
+                Page 1
+            </span>
+
+            <button type="button"
+                    id="securityNextPage" disabled>
+                Next
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SECURITY EVENTS END -->
+
+</section>
+
+<!-- SECURITY CENTRE END -->
+  <!-- REPORTS AND ANALYTICS START -->
+
+<section class="dashboard-section"
+         id="reports" hidden>
+
+    <div class="section-heading">
+
+        <div>
+            <h2>Reports & Analytics</h2>
+            <p>Monitor business growth and performance</p>
+        </div>
+
+        <button type="button"
+                class="secondary-btn"
+                id="exportReports" disabled>
+            Download Report
+        </button>
+
+    </div>
+
+    <!-- REPORT FILTERS -->
+
+    <div class="filter-bar">
+
+        <select id="reportPeriod"
+                aria-label="Report period">
+
+            <option value="7days">Last 7 Days</option>
+
+            <option value="30days" selected>
+                Last 30 Days
+            </option>
+
+            <option value="90days">Last 90 Days</option>
+
+            <option value="1year">Last 12 Months</option>
+
+            <option value="all">All Time</option>
+
+        </select>
+
+        <select id="reportDistrict"
+                aria-label="Report district">
+
+            <option value="all">All Districts</option>
+
+        </select>
+
+        <button type="button"
+                class="primary-btn"
+                id="generateReport" disabled title="Unavailable in demo mode">
+            Generate Report
+        </button>
+
+    </div>
+
+    <!-- REPORT SUMMARY -->
+
+    <div class="summary-grid">
+
+        <div class="summary-card">
+            <span>Owner Growth</span>
+            <h3 id="reportOwnerGrowth">--%</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Tenant Growth</span>
+            <h3 id="reportTenantGrowth">--%</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Property Growth</span>
+            <h3 id="reportPropertyGrowth">--%</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Room Occupancy Rate</span>
+            <h3 id="reportOccupancyRate">--%</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Platform Revenue</span>
+            <h3 id="reportRevenue">₹--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Booking Conversion Rate</span>
+            <h3 id="reportConversionRate">--%</h3>
+        </div>
+
+    </div>
+
+<!-- REPORT SUMMARY END -->
+  <!-- REPORT CHARTS START -->
+
+<div class="analytics-grid">
+
+    <article class="analytics-card">
+
+        <h3>Revenue Performance</h3>
+
+        <div class="chart-container"
+             id="reportRevenueChart">
+
+            <div class="chart-placeholder">
+                Revenue data not connected
+            </div>
+
+        </div>
+
+    </article>
+
+    <article class="analytics-card">
+
+        <h3>Owner & Tenant Growth</h3>
+
+        <div class="chart-container"
+             id="reportUserGrowthChart">
+
+            <div class="chart-placeholder">
+                User growth data not connected
+            </div>
+
+        </div>
+
+    </article>
+
+    <article class="analytics-card">
+
+        <h3>Room Occupancy</h3>
+
+        <div class="chart-container"
+             id="reportOccupancyChart">
+
+            <div class="chart-placeholder">
+                Occupancy data not connected
+            </div>
+
+        </div>
+
+    </article>
+
+    <article class="analytics-card">
+
+        <h3>Property Demand</h3>
+
+        <div class="chart-container"
+             id="reportDemandChart">
+
+            <div class="chart-placeholder">
+                Demand data not connected
+            </div>
+
+        </div>
+
+    </article>
+
+</div>
+
+<!-- DISTRICT PERFORMANCE -->
+
+<div class="table-card">
+
+    <div class="table-header">
+
+        <h3>District-Wise Performance</h3>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="admin-table">
+
+            <thead>
+
+                <tr>
+                    <th>District</th>
+                    <th>Total Owners</th>
+                    <th>Total Tenants</th>
+                    <th>Properties</th>
+                    <th>Total Rooms</th>
+                    <th>Available Rooms</th>
+                    <th>Occupied Rooms</th>
+                    <th>Bookings</th>
+                    <th>Occupancy Rate</th>
+                    <th>Platform Revenue</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="districtReportBody">
+
+                <tr>
+                    <td colspan="10"
+                        class="empty-state">
+                        District data not connected
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- REPORT CHARTS END -->
+
+</section>
+
+<!-- REPORTS AND ANALYTICS END -->
+  <!-- NOTIFICATION CENTRE START -->
+
+<section class="dashboard-section"
+         id="notifications" hidden>
+
+    <div class="section-heading">
+
+        <div>
+            <h2>Notification Centre</h2>
+            <p>Manage alerts and announcements</p>
+        </div>
+
+        <button type="button"
+                class="primary-btn"
+                id="createNotificationBtn">
+            + Create Notification
+        </button>
+
+    </div>
+
+    <!-- NOTIFICATION SUMMARY -->
+
+    <div class="summary-grid">
+
+        <div class="summary-card">
+            <span>Total Notifications</span>
+            <h3 id="totalNotifications">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Delivered</span>
+            <h3 id="deliveredNotifications">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Scheduled</span>
+            <h3 id="scheduledNotifications">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Pending</span>
+            <h3 id="pendingNotifications">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Failed Delivery</span>
+            <h3 id="failedNotifications">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Unread Notifications</span>
+            <h3 id="unreadNotifications">--</h3>
+        </div>
+
+    </div>
+
+    <!-- NOTIFICATION FILTERS -->
+
+    <div class="filter-bar">
+
+        <input type="search"
+               id="notificationSearch"
+               aria-label="Search notifications"
+               placeholder="Search notifications">
+
+        <select id="notificationAudience"
+                aria-label="Notification audience">
+
+            <option value="all">All Recipients</option>
+            <option value="owner">Owners</option>
+            <option value="tenant">Tenants</option>
+            <option value="employee">Employees</option>
+
+        </select>
+
+        <select id="notificationType"
+                aria-label="Notification type">
+
+            <option value="all">All Categories</option>
+            <option value="announcement">
+                Announcement
+            </option>
+            <option value="rent_reminder">
+                Rent Reminder
+            </option>
+            <option value="payment">
+                Payment Update
+            </option>
+            <option value="booking">
+                Booking Update
+            </option>
+            <option value="verification">
+                Verification Update
+            </option>
+            <option value="security">
+                Security Alert
+            </option>
+            <option value="maintenance">
+                System Maintenance
+            </option>
+            <option value="promotion">
+                Promotional Offer
+            </option>
+
+        </select>
+
+        <select id="notificationStatus"
+                aria-label="Notification status">
+
+            <option value="all">All Status</option>
+            <option value="draft">Draft</option>
+            <option value="pending">Pending</option>
+            <option value="scheduled">Scheduled</option>
+            <option value="delivered">Delivered</option>
+            <option value="failed">Failed</option>
+            <option value="cancelled">Cancelled</option>
+
+        </select>
+
+        <button type="button"
+                class="secondary-btn"
+                id="refreshNotifications">
+            Refresh
+        </button>
+
+    </div>
+
+<!-- NOTIFICATION FILTERS END -->
+  <!-- NOTIFICATION COMPOSER START -->
+
+<div class="form-card"
+     id="notificationComposer" hidden>
+
+    <h3>Create New Notification</h3>
+
+    <form id="notificationForm">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label for="notificationTitle">
+                    Notification Title
+                </label>
+
+                <input type="text"
+                       id="notificationTitle"
+                       maxlength="120"
+                       placeholder="Enter title"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="notificationRecipient">
+                    Select Recipients
+                </label>
+
+                <select id="notificationRecipient"
+                        required>
+
+                    <option value="">
+                        Select Recipients
+                    </option>
+                    <option value="all_users">All Users</option>
+                    <option value="owners">Owners</option>
+                    <option value="tenants">Tenants</option>
+                    <option value="employees">Employees</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="notificationChannel">
+                    Delivery Channel
+                </label>
+
+                <select id="notificationChannel">
+
+                    <option value="in_app">
+                        In-App Notification
+                    </option>
+
+                    <option value="email" disabled>
+                        Email - Coming Soon
+                    </option>
+
+                    <option value="sms" disabled>
+                        SMS - Coming Soon
+                    </option>
+
+                    <option value="whatsapp" disabled>
+                        WhatsApp - Coming Soon
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="notificationSchedule">
+                    Schedule Date & Time
+                </label>
+
+                <input type="datetime-local"
+                       id="notificationSchedule">
+
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="notificationMessage">
+                Notification Message
+            </label>
+
+            <textarea id="notificationMessage"
+                      rows="5"
+                      maxlength="2000"
+                      placeholder="Write your message"
+                      required></textarea>
+
+        </div>
+
+        <div class="form-actions">
+
+            <button type="button"
+                    class="secondary-btn"
+                    id="cancelNotification">
+                Cancel
+            </button>
+
+            <button type="button"
+                    class="secondary-btn"
+                    id="saveNotificationDraft" disabled>
+                Save Draft
+            </button>
+
+            <button type="submit"
+                    class="primary-btn"
+                    id="sendNotification" disabled>
+                Send Notification
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<!-- NOTIFICATION COMPOSER END -->
+
+<!-- DELIVERY HISTORY START -->
+
+<div class="table-card">
+
+    <div class="table-header">
+        <h3>Notification Delivery History</h3>
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="admin-table">
+
+            <thead>
+
+                <tr>
+                    <th>Notification ID</th>
+                    <th>Title</th>
+                    <th>Recipients</th>
+                    <th>Channel</th>
+                    <th>Created By</th>
+                    <th>Scheduled Time</th>
+                    <th>Sent Time</th>
+                    <th>Delivery Status</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="notificationTableBody">
+
+                <tr>
+                    <td colspan="9"
+                        class="empty-state">
+                        Notification data not connected
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="table-pagination">
+
+        <span id="notificationRecordCount">
+            Records not loaded
+        </span>
+
+        <div class="pagination-controls">
+
+            <button type="button"
+                    id="notificationPrevPage" disabled>
+                Previous
+            </button>
+
+            <span id="notificationPageNumber">
+                Page 1
+            </span>
+
+            <button type="button"
+                    id="notificationNextPage" disabled>
+                Next
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- DELIVERY HISTORY END -->
+
+</section>
+
+<!-- NOTIFICATION CENTRE END -->
+  <!-- PLATFORM SETTINGS START -->
+
+<section class="dashboard-section"
+         id="settings" hidden>
+
+    <div class="section-heading">
+
+        <div>
+            <h2>Platform Settings</h2>
+            <p>Manage AponNest configuration</p>
+        </div>
+
+        <span class="secure-badge">
+            🔒 Restricted Access
+        </span>
+
+    </div>
+
+    <!-- GENERAL SETTINGS -->
+
+    <div class="form-card">
+
+        <h3>General Platform Settings</h3>
+
+        <form id="generalSettingsForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label for="platformName">
+                        Platform Name
+                    </label>
+
+                    <input type="text"
+                           id="platformName"
+                           value="AponNest"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="supportEmail">
+                        Support Email
+                    </label>
+
+                    <input type="email"
+                           id="supportEmail"
+                           placeholder="Enter support email">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="supportPhone">
+                        Support Phone Number
+                    </label>
+
+                    <input type="tel"
+                           id="supportPhone"
+                           placeholder="Enter support number">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="platformCurrency">
+                        Default Currency
+                    </label>
+
+                    <select id="platformCurrency">
+
+                        <option value="INR">
+                            INR - Indian Rupee
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="platformTimezone">
+                        Platform Time Zone
+                    </label>
+
+                    <select id="platformTimezone">
+
+                        <option value="Asia/Kolkata">
+                            India Standard Time
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="operatingRegion">
+                        Operating Region
+                    </label>
+
+                    <input type="text"
+                           id="operatingRegion"
+                           value="Assam, India">
+
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button type="submit"
+                        class="primary-btn"
+                        id="saveGeneralSettings"
+                        disabled>
+                    Save General Settings
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- PRICING SETTINGS -->
+
+    <div class="form-card">
+
+        <h3>Service Charges & Subscriptions</h3>
+
+        <form id="pricingSettingsForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label for="tenantSubscriptionFee">
+                        Tenant Subscription Fee (₹)
+                    </label>
+
+                    <input type="number"
+                           id="tenantSubscriptionFee"
+                           min="0"
+                           step="0.01"
+                           placeholder="Enter amount">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="ownerServiceFee">
+                        Owner Service Fee (₹)
+                    </label>
+
+                    <input type="number"
+                           id="ownerServiceFee"
+                           min="0"
+                           step="0.01"
+                           placeholder="Enter amount">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="premiumSubscriptionFee">
+                        Premium Subscription Fee (₹)
+                    </label>
+
+                    <input type="number"
+                           id="premiumSubscriptionFee"
+                           min="0"
+                           step="0.01"
+                           placeholder="Enter amount">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="rentTransactionFee">
+                        Rent Transaction Fee (%)
+                    </label>
+
+                    <input type="number"
+                           id="rentTransactionFee"
+                           min="0"
+                           max="100"
+                           step="0.01"
+                           placeholder="Enter percentage">
+
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button type="submit"
+                        class="primary-btn"
+                        id="savePricingSettings"
+                        disabled>
+                    Save Pricing Settings
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+<!-- PRICING SETTINGS END -->
+  <!-- ADVANCED PLATFORM CONTROLS START -->
+
+<div class="form-card">
+
+    <h3>Advanced Platform Controls</h3>
+
+    <p class="form-description">
+        Manage platform availability and services.
+    </p>
+
+    <form id="platformControlsForm">
+
+        <div class="settings-list">
+
+            <div class="setting-item">
+
+                <div>
+                    <h4>Maintenance Mode</h4>
+                    <p>Temporarily restrict public access</p>
+                </div>
+
+                <label class="switch">
+                    <input type="checkbox"
+                           id="maintenanceMode"
+                           aria-label="Maintenance mode"
+                           disabled>
+                    <span class="slider"></span>
+                </label>
+
+            </div>
+
+            <div class="setting-item">
+
+                <div>
+                    <h4>Owner Registration</h4>
+                    <p>Allow new owner registrations</p>
+                </div>
+
+                <label class="switch">
+                    <input type="checkbox"
+                           id="allowOwnerRegistration"
+                           aria-label="Owner registration"
+                           disabled>
+                    <span class="slider"></span>
+                </label>
+
+            </div>
+
+            <div class="setting-item">
+
+                <div>
+                    <h4>Tenant Registration</h4>
+                    <p>Allow new tenant registrations</p>
+                </div>
+
+                <label class="switch">
+                    <input type="checkbox"
+                           id="allowTenantRegistration"
+                           aria-label="Tenant registration"
+                           disabled>
+                    <span class="slider"></span>
+                </label>
+
+            </div>
+
+            <div class="setting-item">
+
+                <div>
+                    <h4>Property Listing Approval</h4>
+                    <p>Require approval before publishing</p>
+                </div>
+
+                <label class="switch">
+                    <input type="checkbox"
+                           id="requirePropertyApproval"
+                           aria-label="Property approval"
+                           disabled>
+                    <span class="slider"></span>
+                </label>
+
+            </div>
+
+            <div class="setting-item">
+
+                <div>
+                    <h4>Document Verification</h4>
+                    <p>Require post-booking verification</p>
+                </div>
+
+                <label class="switch">
+                    <input type="checkbox"
+                           id="requireDocumentVerification"
+                           aria-label="Document verification"
+                           disabled>
+                    <span class="slider"></span>
+                </label>
+
+            </div>
+
+            <div class="setting-item">
+
+                <div>
+                    <h4>Online Room Booking</h4>
+                    <p>Manage online booking availability</p>
+                </div>
+
+                <label class="switch">
+                    <input type="checkbox"
+                           id="allowOnlineBooking"
+                           aria-label="Online booking"
+                           disabled>
+                    <span class="slider"></span>
+                </label>
+
+            </div>
+
+            <div class="setting-item">
+
+                <div>
+                    <h4>Online Rent Payments</h4>
+                    <p>Manage online rent collection</p>
+                </div>
+
+                <label class="switch">
+                    <input type="checkbox"
+                           id="allowOnlinePayments"
+                           aria-label="Online payments"
+                           disabled>
+                    <span class="slider"></span>
+                </label>
+
+            </div>
+
+            <div class="setting-item">
+
+                <div>
+                    <h4>Automatic Rent Reminders</h4>
+                    <p>Send scheduled rent due reminders</p>
+                </div>
+
+                <label class="switch">
+                    <input type="checkbox"
+                           id="enableRentReminders"
+                           aria-label="Automatic rent reminders"
+                           disabled>
+                    <span class="slider"></span>
+                </label>
+
+            </div>
+
+            <div class="setting-item">
+
+                <div>
+                    <h4>Emergency Restrictions</h4>
+                    <p>Restrict sensitive platform operations</p>
+                </div>
+
+                <label class="switch">
+                    <input type="checkbox"
+                           id="emergencyRestrictions"
+                           aria-label="Emergency restrictions"
+                           disabled>
+                    <span class="slider"></span>
+                </label>
+
+            </div>
+
+        </div>
+
+        <p id="platformControlsStatus">
+            Configuration not connected
+        </p>
+
+        <div class="form-actions">
+
+            <button type="submit"
+                    class="primary-btn"
+                    id="savePlatformControls"
+                    disabled>
+                Save Platform Controls
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<!-- ADVANCED PLATFORM CONTROLS END -->
+  <!-- SECURITY CONFIGURATION START -->
+
+<div class="form-card">
+
+    <h3>Security Configuration</h3>
+
+    <p class="form-description">
+        Manage authentication and account protection.
+    </p>
+
+    <form id="securitySettingsForm">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label for="maxFailedAttempts">
+                    Failed Attempts Before CAPTCHA
+                </label>
+
+                <input type="number"
+                       id="maxFailedAttempts"
+                       min="1"
+                       max="10"
+                       value="3"
+                       disabled>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="dailyOtpLimit">
+                    Daily OTP Limit Per User
+                </label>
+
+                <input type="number"
+                       id="dailyOtpLimit"
+                       min="1"
+                       max="20"
+                       value="5"
+                       disabled>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="otpExpiryMinutes">
+                    OTP Expiration (Minutes)
+                </label>
+
+                <input type="number"
+                       id="otpExpiryMinutes"
+                       min="1"
+                       max="10"
+                       value="5"
+                       disabled>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="staffSessionTimeout">
+                    Staff Idle Timeout (Minutes)
+                </label>
+
+                <input type="number"
+                       id="staffSessionTimeout"
+                       min="5"
+                       max="60"
+                       value="15"
+                       disabled>
+
+            </div>
+
+        </div>
+
+        <div class="settings-list">
+
+            <div class="setting-item">
+
+                <div>
+                    <h4>Mandatory Staff MFA</h4>
+                    <p>Require multi-factor authentication</p>
+                </div>
+
+                <label class="switch">
+
+                    <input type="checkbox"
+                           id="requireStaffMfa"
+                           aria-label="Mandatory staff MFA"
+                           checked disabled>
+
+                    <span class="slider"></span>
+
+                </label>
+
+            </div>
+
+            <div class="setting-item">
+
+                <div>
+                    <h4>CAPTCHA Protection</h4>
+                    <p>Require human verification</p>
+                </div>
+
+                <label class="switch">
+
+                    <input type="checkbox"
+                           id="enableCaptchaProtection"
+                           aria-label="CAPTCHA protection"
+                           checked disabled>
+
+                    <span class="slider"></span>
+
+                </label>
+
+            </div>
+
+            <div class="setting-item">
+
+                <div>
+                    <h4>Security Audit Logging</h4>
+                    <p>Record sensitive administrative actions</p>
+                </div>
+
+                <label class="switch">
+
+                    <input type="checkbox"
+                           id="enableSecurityAudit"
+                           aria-label="Security audit logging"
+                           checked disabled>
+
+                    <span class="slider"></span>
+
+                </label>
+
+            </div>
+
+        </div>
+
+        <p class="form-description">
+            Proposed settings only. Not yet enforced.
+        </p>
+
+        <div class="form-actions">
+
+            <button type="submit"
+                    class="primary-btn"
+                    id="saveSecuritySettings"
+                    disabled>
+                Save Security Configuration
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<!-- DATABASE BACKUP MANAGEMENT -->
+
+<div class="form-card">
+
+    <h3>Database Backup & Recovery</h3>
+
+    <div class="summary-grid">
+
+        <div class="summary-card">
+            <span>Backup Status</span>
+            <h3 id="databaseBackupStatus">
+                Not verified
+            </h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Last Successful Backup</span>
+            <h3 id="lastDatabaseBackup">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Next Scheduled Backup</span>
+            <h3 id="nextDatabaseBackup">--</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Point-in-Time Recovery</span>
+            <h3 id="pitrStatus">Not verified</h3>
+        </div>
+
+    </div>
+
+    <div class="form-actions">
+
+        <button type="button"
+                class="secondary-btn"
+                id="viewBackupHistory" disabled>
+            View Backup History
+        </button>
+
+        <button type="button"
+                class="primary-btn"
+                id="requestDatabaseBackup" disabled>
+            Request Backup
+        </button>
+
+    </div>
+
+</div>
+
+<!-- SECURITY CONFIGURATION END -->
+  <!-- CONFIGURATION HISTORY START -->
+
+<div class="table-card">
+
+    <div class="table-header">
+
+        <h3>Configuration Change History</h3>
+
+        <span class="secure-badge">
+            Restricted Access
+        </span>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="admin-table">
+
+            <thead>
+
+                <tr>
+                    <th>Change ID</th>
+                    <th>Setting Name</th>
+                    <th>Previous Value</th>
+                    <th>New Value</th>
+                    <th>Changed By</th>
+                    <th>Reason</th>
+                    <th>Date & Time</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="configurationHistoryBody">
+
+                <tr>
+                    <td colspan="8"
+                        class="empty-state">
+                        Configuration history not connected
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- CONFIGURATION HISTORY END -->
+
+</section>
+
+<!-- PLATFORM SETTINGS END -->
+
+</div>
+
+<!-- ADMIN CONTENT END -->
+
+<footer class="admin-footer">
+
+    <div>
+        <strong>AponNest Premium+</strong>
+
+        <p>Administration & Management System</p>
+    </div>
+
+    <div>
+
+        <span id="adminVersion">
+            Version 1.0.0
+        </span>
+
+        <span class="footer-divider">|</span>
+
+        <span id="footerSystemStatus">
+            Prototype Mode
+        </span>
+
+    </div>
+
+</footer>
+
+</main>
+
+<!-- ADMIN MAIN END -->
+
+</div>
+
+<!-- ADMIN APP END -->
+
+<!-- MOBILE SIDEBAR OVERLAY -->
+
+<div class="sidebar-overlay"
+     id="sidebarOverlay" hidden>
+</div>
+
+<!-- CONFIRMATION DIALOG -->
+
+<dialog class="confirmation-dialog"
+        id="confirmationDialog">
+
+    <div class="dialog-content">
+
+        <div class="dialog-icon">⚠️</div>
+
+        <h3 id="confirmationTitle">
+            Confirm Action
+        </h3>
+
+        <p id="confirmationMessage">
+            Please confirm this action.
+        </p>
+
+        <div class="dialog-actions">
+
+            <button type="button"
+                    class="secondary-btn"
+                    id="cancelConfirmation">
+                Cancel
+            </button>
+
+            <button type="button"
+                    class="danger-btn"
+                    id="confirmAction" disabled>
+                Confirm
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+<!-- LOADING OVERLAY -->
+
+<div class="loading-overlay"
+     id="loadingOverlay"
+     role="status"
+     hidden>
+
+    <div class="loading-spinner"></div>
+
+    <p id="loadingMessage">
+        Please wait...
+    </p>
+
+</div>
+
+<!-- TOAST NOTIFICATION CONTAINER -->
+
+<div class="toast-container"
+     id="toastContainer"
+     aria-live="polite"
+     aria-atomic="true">
+</div>
+
+<!-- JAVASCRIPT DISABLED WARNING -->
+
+<noscript>
+
+    <div class="noscript-warning">
+
+        JavaScript is required to use the
+        AponNest Admin Dashboard.
+
+    </div>
+
+</noscript>
+
+</body>
+
+</html>
+  

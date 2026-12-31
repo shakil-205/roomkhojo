@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color"
+          content="#092e3c">
+
+    <title>
+        AponNest Premium+ | Owner Dashboard
+    </title>
+
+    <link rel="stylesheet"
+          href="dashboard.css">
+
+    <script defer src="auth-config.js"></script>
+    <script defer src="room-listings.js"></script>
+    <script defer src="owner-access.js"></script>
+</head>
+
+<body>
+
+<main class="content owner-access" id="ownerAccess">
+    <header class="stat-card emphasis">
+        <a class="brand" href="index.html">
+            <span class="brand-icon" aria-hidden="true">⌂</span>
+            <span>Apon<span class="brand-highlight">Nest</span><small>PREMIUM+</small></span>
+        </a>
+        <h1>Owner workspace</h1>
+        <p>Properties, floors &amp; rooms</p>
+    </header>
+
+    <section class="card" aria-labelledby="ownerStatusTitle">
+        <div class="overline">ACCOUNT ACCESS</div>
+        <div id="ownerStatus" role="status" aria-live="polite" aria-atomic="true">
+            <h2 id="ownerStatusTitle">Checking sign-in…</h2>
+            <p id="ownerStatusDetail">No property records have been loaded.</p>
+        </div>
+        <noscript>Enable JavaScript to check your sign-in.</noscript>
+        <div class="owner-actions">
+            <a class="btn primary" id="ownerAccount" href="login.html">Sign in</a>
+            <a class="btn ghost" id="ownerRetry" href="owner-dashboard.html" hidden>Try again</a>
+            <a class="btn ghost" href="index.html">Home</a>
+        </div>
+    </section>
+
+    <section id="ownerInventory" aria-labelledby="inventoryTitle" hidden>
+        <h2 id="inventoryTitle">Your properties</h2>
+        <p id="ownerOperation" role="status" tabindex="-1" aria-atomic="true"></p>
+        <div id="ownerProperties"></div>
+    </section>
+
+    <aside class="card">
+        <h2>Design preview</h2>
+        <p>Sample records only. Changes are not saved or published. Do not enter personal information.</p>
+        <a class="btn soft" href="owner-dashboard.html?demo=1">Open Premium+ demo →</a>
+    </aside>
+</main>
+
+<!-- Keep the original demonstration inert unless explicitly requested. -->
+<template id="ownerDemo">
+<div class="app" id="app">
+
+    <!-- OWNER SIDEBAR -->
+
+    <aside class="sidebar"
+           id="sidebar">
+
+        <a class="brand" href="index.html">
+
+            <span class="brand-icon">⌂</span>
+
+            <span>
+                Apon<span class="brand-highlight">Nest</span>
+
+                <small>PROPERTY OS</small>
+            </span>
+
+        </a>
+
+        <div class="side-caption">
+            OWNER WORKSPACE
+        </div>
+
+        <nav class="side-nav" id="sideNav">
+
+            <button class="nav-item active"
+                    data-nav="overview">
+                🏠 Overview
+            </button>
+
+            <button class="nav-item"
+                    data-nav="buildings">
+                🏢 Buildings & Rooms
+            </button>
+
+            <button class="nav-item"
+                    data-nav="rent">
+                💰 Rent Ledger
+            </button>
+
+            <button class="nav-item"
+                    data-nav="tenants">
+                👥 Tenants & History
+            </button>
+
+            <button class="nav-item"
+                    data-nav="invoices">
+                🧾 Invoices & Bills
+            </button>
+
+            <button class="nav-item"
+                    data-nav="expenses">
+                📊 Expenses
+            </button>
+
+            <button class="nav-item"
+                    data-nav="maintenance">
+                🔧 Maintenance
+            </button>
+
+            <button class="nav-item"
+                    data-nav="reports">
+                📈 Reports
+            </button>
+
+            <button class="nav-item"
+                    data-nav="settings">
+                ⚙️ Settings
+            </button>
+
+        </nav>
+
+        <div class="side-bottom">
+
+            <div class="help-box">
+
+                <strong>
+                    AponNest Premium+
+                </strong>
+
+                <small>
+                    Manage every building,
+                    floor, room, tenant
+                    and rent record.
+                </small>
+
+            </div>
+
+            <div class="side-user">
+
+                <span class="avatar">AN</span>
+
+                <span>
+                    <strong>Owner Dashboard</strong>
+                    <small>Design Preview</small>
+                </span>
+
+            </div>
+
+        </div>
+
+    </aside>
+        <button type="button" id="sidebarBackdrop" aria-label="Close navigation"></button>
+
+
+    <!-- MAIN DASHBOARD -->
+
+    <div class="app-main">
+
+        <header class="topbar">
+
+            <div class="top-left">
+
+                <button class="icon-button mobile-only"
+                        id="menuButton" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"
+                        type="button">
+                    ☰
+                </button>
+
+                <span class="top-trail">
+
+                    Workspace /
+
+                    <strong id="sectionTrail">
+                        Overview
+                    </strong>
+
+                </span>
+
+            </div>
+
+            <div class="top-actions">
+
+                <span class="live-badge">
+                    Premium+ Demo
+                </span>
+
+                <a class="switch-link"
+                   href="tenant-dashboard.html?demo=1">
+
+                    ↔ Tenant Preview
+
+                </a>
+
+                <button class="icon-button"
+                        data-modal="notifications" aria-label="Notifications"
+                        type="button">
+
+                    🔔
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD CONTENT -->
+
+        <div class="demo-banner owner-demo-notice">
+            Demo only · No changes are saved or published.
+            <a class="btn ghost" href="owner-dashboard.html">Exit preview</a>
+        </div>
+
+        <main class="content"
+              id="mainContent">
+
+            <div class="page-heading">
+
+                <div>
+
+                    <div class="overline">
+                        AponNest PREMIUM+
+                    </div>
+
+                    <h1>
+                        Owner Dashboard
+                    </h1>
+
+                    <p>
+                        Your complete property
+                        management workspace.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="demo-banner">
+                ⚠️ Design preview only.
+                No real customer records or payments.
+            </div>
+
+            <section class="card">
+
+                <h2>
+                    🏠 Your Property Workspace
+                </h2>
+
+                <p class="muted">
+
+                    Dashboard content will appear
+                    after we finish dashboard.js.
+
+                </p>
+
+            </section>
+
+        </main>
+
+
+        <footer class="app-footer">
+
+            © 2026 AponNest Premium+
+
+            <span>
+                Property Management System
+            </span>
+
+        </footer>
+
+    </div>
+
+
+    <!-- MOBILE NAVIGATION -->
+
+    <nav class="bottom-nav mobile-only">
+
+        <button data-nav="overview">
+            <span>🏠</span>
+            Home
+        </button>
+
+        <button data-nav="buildings">
+            <span>🏢</span>
+            Buildings
+        </button>
+
+        <button data-nav="rent">
+            <span>💰</span>
+            Rent
+        </button>
+
+        <button data-nav="invoices">
+            <span>🧾</span>
+            Bills
+        </button>
+
+        <button data-nav="tenants">
+            <span>👥</span>
+            Tenants
+        </button>
+
+    </nav>
+
+
+    <!-- MOBILE MENU BACKDROP -->
+
+    <div id="drawerBackdrop"
+         class="drawer-backdrop"
+         hidden>
+    </div>
+
+
+    <!-- ROOM DETAIL PANEL -->
+
+    <aside id="detailDrawer"
+           class="detail-drawer"
+           role="dialog"
+           aria-label="Room details"
+           hidden>
+    </aside>
+
+
+    <!-- POPUP WINDOWS -->
+
+    <div id="modalHost"></div>
+
+
+    <!-- NOTIFICATIONS -->
+
+    <div id="toastHost"
+         class="toast">
+    </div>
+
+
+    <!-- PRINTABLE INVOICES -->
+
+    <div id="printHost"
+         class="print-host">
+    </div>
+
+</div>
+  <!-- AponNest PREMIUM+ ADD ROOM MODAL -->
+
+<div
+    id="rkAddRoomModal"
+    class="rk-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="rkRoomModalTitle"
+    hidden
+>
+
+    <div class="rk-modal-content">
+
+        <div class="rk-modal-header">
+
+            <h2 id="rkRoomModalTitle">
+                🏠 Add New Room
+            </h2>
+
+            <button
+                type="button"
+                class="rk-modal-close"
+                onclick="rkCloseRoomModal()"
+                aria-label="Close form"
+            >
+                &times;
+            </button>
+
+        </div>
+
+        <p class="rk-modal-subtitle">
+            Enter room details for your property.
+        </p>
+      <!-- PREMIUM+ ROOM FORM -->
+
+<form id="rkPremiumRoomForm">
+
+    <div class="rk-form-group">
+
+        <label for="rkRoomCode">
+            🚪 Room Number
+        </label>
+
+        <input
+            type="text"
+            id="rkRoomCode"
+            placeholder="Example: G1, 101, 201"
+            maxlength="20"
+            required
+        >
+
+    </div>
+
+    <div class="rk-form-group">
+
+        <label for="rkRoomType">
+            🏠 Room Type
+        </label>
+
+        <select id="rkRoomType" required>
+
+            <option value="">
+                Select Room Type
+            </option>
+
+            <option value="Single Room">
+                Single Room
+            </option>
+
+            <option value="Double Room">
+                Double Room
+            </option>
+
+            <option value="PG Single">
+                PG Single
+            </option>
+
+            <option value="PG Sharing">
+                PG Sharing
+            </option>
+
+            <option value="1RK">
+                1RK
+            </option>
+          <option value="2RK">
+    2RK
+          </option>
+
+            <option value="1 BHK">
+                1 BHK
+            </option>
+
+            <option value="2 BHK">
+                2 BHK
+            </option>
+          <option value="3 BHK">
+    3 BHK
+</option>
+
+<option value="Independent House">
+    Independent House
+</option>
+          </select>
+
+    </div>
+          <!-- MONTHLY RENT -->
+
+<div class="rk-form-group">
+
+    <label for="rkMonthlyRent">
+        💰 Monthly Rent (₹)
+    </label>
+
+    <input
+        type="number"
+        id="rkMonthlyRent"
+        placeholder="Example: 5000"
+        min="1"
+        step="1"
+        required
+    >
+
+</div>
+
+<!-- SECURITY DEPOSIT -->
+
+<div class="rk-form-group">
+
+    <label for="rkSecurityDeposit">
+        🔐 Security Deposit (₹)
+    </label>
+
+    <input
+        type="number"
+        id="rkSecurityDeposit"
+        placeholder="Example: 5000"
+        min="0"
+        step="1"
+        value="0"
+        required
+    >
+
+</div>
+
+<!-- ROOM CAPACITY -->
+
+<div class="rk-form-group">
+
+    <label for="rkRoomCapacity">
+        👥 Maximum Occupants
+    </label>
+
+    <input
+        type="number"
+        id="rkRoomCapacity"
+        placeholder="Example: 2"
+        min="1"
+        max="50"
+        step="1"
+        value="1"
+        required
+    >
+
+</div>
+
+  <!-- FURNISHING STATUS -->
+
+<div class="rk-form-group">
+
+    <label for="rkRoomFurnishing">
+        🛏️ Furnishing Status
+    </label>
+
+    <select id="rkRoomFurnishing" required>
+
+        <option value="Unfurnished">
+            Unfurnished
+        </option>
+
+        <option value="Semi-furnished">
+            Semi-furnished
+        </option>
+
+        <option value="Furnished">
+            Fully Furnished
+        </option>
+
+    </select>
+
+</div>
+
+<!-- ROOM AVAILABILITY -->
+
+<div class="rk-form-group">
+
+    <label for="rkRoomAvailability">
+        🟢 Room Availability
+    </label>
+
+    <select id="rkRoomAvailability" required>
+
+        <option value="Vacant">
+            Available
+        </option>
+
+        <option value="Occupied">
+            Occupied
+        </option>
+
+        <option value="Reserved">Reserved</option>
+        <option value="Maintenance">
+            Under Maintenance
+        </option>
+
+    </select>
+
+</div>
+
+<!-- ROOM DESCRIPTION -->
+
+<div class="rk-form-group">
+
+    <label for="rkRoomDescription">
+        📝 Room Description
+    </label>
+
+    <textarea
+        id="rkRoomDescription"
+        rows="4"
+        maxlength="1000"
+        placeholder="Example: Spacious room with attached bathroom, balcony and good ventilation."
+    ></textarea>
+
+</div>
+  <!-- PREMIUM+ FORM ACTION BUTTONS -->
+
+<div class="rk-form-actions">
+
+    <button
+        type="button"
+        class="rk-btn-cancel"
+        onclick="rkCloseRoomModal()"
+    >
+        Cancel
+    </button>
+
+    <button
+        type="submit"
+        class="rk-btn-save"
+    >
+        💾 Save Room
+    </button>
+
+</div>
+
+</form>
+
+    </div>
+
+</div>
+
+</template>
+</body>
+</html>

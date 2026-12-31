@@ -1,7 +1,7 @@
 "use strict";
 
 /* ==========================================
-   ROOMKHOJO PREMIUM+ STAFF AUTHENTICATION
+   AponNest PREMIUM+ STAFF AUTHENTICATION
 
    Admin Login
    Employee Login
@@ -115,7 +115,7 @@
 
                 "Staff Secure Sign In",
 
-                "Authorized RoomKhojo staff only."
+                "Authorized AponNest staff only."
 
             ],
 
@@ -189,7 +189,7 @@
 
                 "Preview mode: Real staff login " +
                 "requires the published HTTPS " +
-                "RoomKhojo website.",
+                "AponNest website.",
 
                 "info"
 
@@ -285,10 +285,7 @@
 
         } catch (error) {
 
-            console.error(
-                "RoomKhojo staff authentication:",
-                error
-            );
+            console.error("AponNest staff authentication.");
 
 
             showMessage(
@@ -440,10 +437,7 @@
 
                 } catch (error) {
 
-                    console.error(
-                        "CAPTCHA error:",
-                        error
-                    );
+                    console.error("CAPTCHA error.");
 
 
                     showMessage(
@@ -998,7 +992,7 @@
                             factorType: "totp",
 
                             friendlyName:
-                                "RoomKhojo Staff Authenticator"
+                                "AponNest Staff Authenticator"
 
                         });
 
@@ -1333,7 +1327,7 @@
                     await signOutStaff(
 
                         "You have signed out of " +
-                        "the RoomKhojo staff portal."
+                        "the AponNest staff portal."
 
                     );
 
@@ -1452,13 +1446,7 @@
                 })
                 .catch((/** @type {Error} */ error) => {
 
-                    console.error(
-
-                        "Staff session restoration error:",
-
-                        error
-
-                    );
+                    console.error("Staff session restoration error.");
 
                 });
 

@@ -12,12 +12,12 @@
 
 <meta
     name="description"
-    content="RoomKhojo secure login and registration for tenants and property owners."
+    content="AponNest secure login and registration for tenants and property owners."
 >
 
 <meta name="color-scheme" content="light">
 
-<title>RoomKhojo | Premium+ Login</title>
+<title>AponNest | Premium+ Login</title>
 
 <link rel="stylesheet" href="login.css">
 
@@ -35,7 +35,7 @@
     src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit">
 </script>
 
-<!-- ROOMKHOJO AUTHENTICATION -->
+<!-- AponNest AUTHENTICATION -->
 
 <script defer src="auth-config.js"></script>
 
@@ -57,7 +57,7 @@
             <span class="logo-mark">⌂</span>
 
             <span>
-                Room<span class="logo-accent">Khojo</span>
+                Apon<span class="logo-accent">Nest</span>
             </span>
 
         </a>
@@ -216,7 +216,7 @@
 
                 <p id="panelDescription">
 
-                    Sign in to continue your RoomKhojo journey.
+                    Sign in to continue your AponNest journey.
 
                 </p>
 
@@ -418,6 +418,31 @@
 
 
             </form>
+            <!-- GOOGLE LOGIN SECTION -->
+
+           <div class="google-login-section">
+
+           <div class="login-divider">
+           <span>OR</span>
+           </div>
+
+           <button
+                type="button"
+                id="googleLoginBtn"
+                class="google-login-btn"
+               disabled>
+
+              <span class="google-icon">G</span>
+
+             <span>Continue with Google</span>
+
+          </button>
+
+            <p class="google-login-note">
+            Secure sign-in with your Google account
+          </p>
+
+      </div>
 
 
 
@@ -455,7 +480,7 @@
 
                 <input
                     type="tel"
-                    id="otpPhone"
+                    id="otpPhone" disabled
                     placeholder="Enter 10-digit mobile number"
                     inputmode="numeric"
                     autocomplete="tel-national"
@@ -475,10 +500,10 @@
 
 
                 <button
-                    type="submit"
+                    type="submit" disabled
                     class="primary-button">
 
-                    Send Login OTP →
+                    SMS login unavailable — use email
 
                 </button>
 
@@ -522,7 +547,7 @@
 
                 <input
                     type="text"
-                    id="otpCode"
+                    id="otpCode" disabled
                     placeholder="Enter verification code"
                     inputmode="numeric"
                     autocomplete="one-time-code"
@@ -534,10 +559,10 @@
 
 
                 <button
-                    type="submit"
+                    type="submit" disabled
                     class="primary-button">
 
-                    Verify & Sign In →
+                    SMS login unavailable — use email
 
                 </button>
 
@@ -1005,11 +1030,13 @@
 
                     Your account is authenticated.
 
-                    Your personal dashboard and
-                    database permissions will be
-                    configured separately.
+                    Signing in does not grant owner access.
 
                 </p>
+
+                <a href="owner-dashboard.html" class="back-button">
+                    Owner workspace status →
+                </a>
 
 
 
@@ -1017,7 +1044,7 @@
                     href="index.html"
                     class="primary-button as-link">
 
-                    Explore RoomKhojo →
+                    Explore AponNest →
 
                 </a>
 
@@ -1044,7 +1071,7 @@
 
                 <span>
 
-                    Are you part of the RoomKhojo team?
+                    Are you part of the AponNest team?
 
                 </span>
 
@@ -1053,5 +1080,14 @@
                 <a href="staff-login.html">
 
                     🔐 Admin & Employee Secure Login →
-
-         
+                </a>
+            </div>
+        </section>
+    </main>
+    <footer class="footer-bar">
+        <span>© 2026 AponNest. All Rights Reserved.</span>
+        <a href="index.html">Back to AponNest</a>
+    </footer>
+</div>
+</body>
+</html>
